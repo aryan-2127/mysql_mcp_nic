@@ -1,0 +1,396 @@
+roll no,name,sex,age,school,address,mobile number,pan number
+ROLL001,Ananya Sharma,F,18,Delhi Public School,"24, Station Road, Ahmedabad",7295618485,VIGOJ5734M
+ROLL002,Myra Singh,F,17,Bharatiya Vidya Bhavan,"157, Model Town, Indore",9439281045,AAHAD8092K
+ROLL003,Angel Nair,F,15,Kendriya Vidyalaya,"72, Civil Lines, Indore",6189025456,AVRHO5910L
+ROLL004,Ananya Bose,F,15,Ryan International School,"241, Station Road, Nagpur",9448936679,EGXGG3552C
+ROLL005,Saanvi Chopra,F,16,Bharatiya Vidya Bhavan,"241, Gandhi Marg, Kolkata",7620251464,SUEVR5953X
+ROLL006,Pranav Verma,M,16,Kendriya Vidyalaya,"205, Shastri Nagar, Pune",6277469766,VJUXI8491Y
+ROLL007,Aarav Patel,M,16,Delhi Public School,"16, Sector 14, Kolkata",7456980137,FQPAU3305E
+ROLL008,Navya Singh,F,17,Ryan International School,"195, Indira Nagar, Kolkata",8443425458,ISDRZ9750N
+ROLL009,Rahul Bhat,M,15,Sainik School,"133, Nehru Nagar, Jaipur",8602685078,HKDCO0305Y
+ROLL010,Aarav Bose,M,15,Sainik School,"127, Link Road, Bengaluru",6715429489,STMFK5595H
+ROLL011,Navya Bose,F,15,National Public School,"238, Civil Lines, Bengaluru",9336836298,BUIYC6433T
+ROLL012,Sneha Singh,F,15,National Public School,"249, MG Road, Bengaluru",6433945965,RUEJV8649H
+ROLL013,Kabir Chopra,M,15,Delhi Public School,"233, Civil Lines, Pune",9056440212,FJTWC0998J
+ROLL014,Krishna Sharma,M,15,DAV Public School,"104, MG Road, Bhubaneswar",9196215509,ASCLA2525I
+ROLL015,Sai Joshi,M,15,DAV Public School,"106, Indira Nagar, Lucknow",6418475289,OQZSR3952B
+ROLL016,Ira Kumar,F,16,National Public School,"141, MG Road, Bhubaneswar",7411571078,HUQBR0328V
+ROLL017,Pari Gupta,F,16,Sainik School,"237, Civil Lines, Chennai",8958225941,JCHWK9579P
+ROLL018,Ira Reddy,F,16,National Public School,"228, Gandhi Marg, Chennai",9355431652,WNENL9025K
+ROLL019,Aditya Mishra,M,17,Bal Bharati Public School,"75, Link Road, Hyderabad",9077836894,MTARJ3992B
+ROLL020,Vihaan Sen,M,16,St. Xavier's High School,"29, Park Street, Nagpur",6193180901,QWXVA5218V
+ROLL021,Atharv Bhat,M,15,DAV Public School,"165, Nehru Nagar, Bengaluru",7072630365,DSNRW6454J
+ROLL022,Krishna Verma,M,15,Delhi Public School,"132, MG Road, Chennai",8684562622,XIOFD5883W
+ROLL023,Kabir Bose,M,16,Ryan International School,"93, Link Road, Ahmedabad",6406846907,XXLXU6510R
+ROLL024,Vihaan Mishra,M,16,Kendriya Vidyalaya,"58, Gandhi Marg, Bengaluru",8342461163,YDIWS7844O
+ROLL025,Saanvi Bose,F,15,Navodaya Vidyalaya,"131, Indira Nagar, Kolkata",7452646842,TVQTD1109T
+ROLL026,Sara Bhat,F,16,Ryan International School,"101, Model Town, Bengaluru",7099296439,GOGGR3645T
+ROLL027,Atharv Chopra,M,15,Kendriya Vidyalaya,"100, Station Road, Ahmedabad",9133260830,MQEKM1249I
+ROLL028,Reyansh Patel,M,15,Delhi Public School,"223, MG Road, Hyderabad",6978972821,YFRFF1946W
+ROLL029,Vivaan Singh,M,16,National Public School,"36, Shastri Nagar, Chennai",8676869634,ILGKB7336X
+ROLL030,Ishaan Patel,M,16,Bal Bharati Public School,"185, Station Road, Jaipur",8702711595,ONQSB1488H
+ROLL031,Ayaan Reddy,M,15,Modern High School,"32, Shastri Nagar, Lucknow",8828487319,NKTON6023J
+ROLL032,Advik Kumar,M,15,Kendriya Vidyalaya,"142, Sector 14, Bhubaneswar",7726638503,UHEHX6946C
+ROLL033,Kabir Sen,M,15,Delhi Public School,"114, Model Town, Lucknow",8546658912,SCUYS1441S
+ROLL034,Sai Sen,M,15,Kendriya Vidyalaya,"74, Nehru Nagar, Bengaluru",6693666476,XXWCI6717C
+ROLL035,Atharv Gupta,M,16,Springdales School,"100, MG Road, Pune",6193408146,CLJNJ7593M
+ROLL036,Myra Patel,F,15,DAV Public School,"131, Station Road, Chandigarh",9578686926,BEIWW1170J
+ROLL037,Vikram Iyer,M,15,DAV Public School,"171, Nehru Nagar, Chennai",7498065933,ITLQD1262O
+ROLL038,Siddharth Singh,M,16,Delhi Public School,"22, Indira Nagar, Bengaluru",7998026903,MMUPM2644T
+ROLL039,Anika Kulkarni,F,15,Bharatiya Vidya Bhavan,"246, Gandhi Marg, Jaipur",7728558277,PGOQO8016B
+ROLL040,Priya Kumar,F,15,Ryan International School,"108, Link Road, Ahmedabad",6299571813,DAPPI0191J
+ROLL041,Riya Singh,F,16,Navodaya Vidyalaya,"36, MG Road, Jaipur",7502141043,PRPUE4590J
+ROLL042,Shaurya Verma,M,15,Modern High School,"202, Station Road, Lucknow",6426796360,IXVTV0418K
+ROLL043,Ayaan Verma,M,15,Bharatiya Vidya Bhavan,"9, Station Road, Jaipur",9841748311,NNSPC7694W
+ROLL044,Shaurya Mishra,M,15,Modern High School,"57, Shastri Nagar, Kolkata",8352547168,PUSLW2569T
+ROLL045,Myra Patel,F,16,Delhi Public School,"240, Civil Lines, Nagpur",7484837332,ONQME6790A
+ROLL046,Navya Chopra,F,15,Bharatiya Vidya Bhavan,"104, MG Road, Bhubaneswar",7640047310,MUTFP4038G
+ROLL047,Ira Gupta,F,16,National Public School,"39, Station Road, Ahmedabad",8648949023,AFHUI5306K
+ROLL048,Rohan Mishra,M,16,Sainik School,"179, Station Road, Jaipur",6526218375,KOYVF8944B
+ROLL049,Kabir Nair,M,15,Modern High School,"172, MG Road, Lucknow",9898660982,QMQXN3747Q
+ROLL050,Myra Nair,F,15,St. Xavier's High School,"113, Civil Lines, Bengaluru",7279311607,HSINF6783E
+ROLL051,Angel Bose,F,16,Navodaya Vidyalaya,"61, Gandhi Marg, Lucknow",6053413395,HAZQV5358Y
+ROLL052,Riya Kumar,F,15,Springdales School,"172, Link Road, Pune",6170044642,IWSHC8383Q
+ROLL053,Karan Joshi,M,15,Sainik School,"173, MG Road, Hyderabad",6316553290,HCUUX4045G
+ROLL054,Tanvi Mishra,F,15,Navodaya Vidyalaya,"84, Indira Nagar, Kolkata",7321230713,IMWII7095E
+ROLL055,Meera Singh,F,15,National Public School,"89, Civil Lines, Bhubaneswar",7588080098,FAKWD3088K
+ROLL056,Pari Mehta,F,16,Delhi Public School,"15, Model Town, Pune",9574103868,MBNRI5383G
+ROLL057,Neha Patel,F,15,Ryan International School,"29, Civil Lines, Hyderabad",8082553333,HNURH1195D
+ROLL058,Vivaan Reddy,M,15,Springdales School,"61, Link Road, Indore",7065173961,FJIDS2206K
+ROLL059,Arjun Iyer,M,15,Sainik School,"203, MG Road, Chandigarh",6116761747,OBAXB3037S
+ROLL060,Sneha Bhat,F,16,Ryan International School,"230, Indira Nagar, Indore",9686939344,QRLJI1780Y
+ROLL061,Saanvi Mishra,F,16,Springdales School,"68, Gandhi Marg, Indore",8753040326,TOCUS0367P
+ROLL062,Priya Bhat,F,16,Sainik School,"95, Nehru Nagar, Nagpur",6654578486,GFWQX3667K
+ROLL063,Pooja Mehta,F,16,Springdales School,"34, Gandhi Marg, Bhubaneswar",8659488906,LAMJL1761D
+ROLL064,Myra Bose,F,16,Springdales School,"155, Park Street, Lucknow",6244513243,KSCOB3452H
+ROLL065,Aadhya Reddy,F,15,Navodaya Vidyalaya,"81, Patel Chowk, Bhubaneswar",6760062769,OZJIV5747R
+ROLL066,Riya Kumar,F,16,Modern High School,"205, Nehru Nagar, Indore",7351396359,SERTS8153D
+ROLL067,Shaurya Reddy,M,15,Sainik School,"195, MG Road, Nagpur",8563179990,VEYBC8734V
+ROLL068,Sara Joshi,F,16,Springdales School,"76, Station Road, Kolkata",9503937191,BFDPT8764J
+ROLL069,Anika Kulkarni,F,15,Ryan International School,"185, Link Road, Chandigarh",8817880371,KPFRI5939N
+ROLL070,Aadhya Kumar,F,15,National Public School,"84, Shastri Nagar, Pune",9116697037,SXZPP5880R
+ROLL071,Rahul Iyer,M,16,Sainik School,"188, Sector 14, Chennai",9677229791,ZAOZC2045U
+ROLL072,Rahul Reddy,M,15,Delhi Public School,"137, Civil Lines, Kolkata",9423598812,IJJOR4139N
+ROLL073,Sara Mehta,F,15,Springdales School,"163, Indira Nagar, Pune",9851882729,EZRDB0744E
+ROLL074,Vikram Gupta,M,16,DAV Public School,"50, Civil Lines, Chennai",7809889433,CQKLU6415R
+ROLL075,Pari Sen,F,16,Bal Bharati Public School,"92, Gandhi Marg, Ahmedabad",9930986712,VKFLA4772R
+ROLL076,Sai Bose,M,15,Kendriya Vidyalaya,"73, Indira Nagar, Indore",9617400285,OAAMJ5907Q
+ROLL077,Rahul Sharma,M,15,Modern High School,"140, Link Road, Kolkata",9123047419,ZZUMC8047V
+ROLL078,Shreya Roy,F,16,Springdales School,"7, Park Street, Chennai",6657203516,CQUIB3745P
+ROLL079,Rohan Sharma,M,17,Bharatiya Vidya Bhavan,"8, Indira Nagar, Nagpur",8055953469,OIJZH1653Z
+ROLL080,Ananya Sen,F,16,DAV Public School,"42, Civil Lines, Lucknow",8730261571,OBMEB9862C
+ROLL081,Ishaan Singh,M,15,National Public School,"48, Station Road, Jaipur",8581746680,DBUGQ2276S
+ROLL082,Vivaan Singh,M,15,National Public School,"183, Sector 14, Pune",9027833384,TRJEU2150C
+ROLL083,Tanvi Patel,F,15,Sainik School,"70, Station Road, Pune",6713783138,ZPVVT4367F
+ROLL084,Aditya Deshmukh,M,15,Ryan International School,"93, MG Road, Hyderabad",9839449587,FTIQT1133X
+ROLL085,Saanvi Bose,F,15,Kendriya Vidyalaya,"93, Link Road, Hyderabad",6491213247,YXGRK2542Z
+ROLL086,Pari Nair,F,15,Bal Bharati Public School,"106, Station Road, Chandigarh",7630839299,LRZRB9694U
+ROLL087,Neha Bose,F,16,Modern High School,"67, Model Town, Indore",6645710864,WIGCR3777S
+ROLL088,Anika Kumar,F,15,Ryan International School,"222, Station Road, Nagpur",7073356693,UNRZI0004Q
+ROLL089,Rahul Bhat,M,16,Navodaya Vidyalaya,"137, Station Road, Lucknow",6553621743,CLFHF0096G
+ROLL090,Pranav Gupta,M,16,National Public School,"74, Indira Nagar, Nagpur",6224929418,YQSDW1685F
+ROLL091,Riya Gupta,F,16,Delhi Public School,"79, Shastri Nagar, Bengaluru",9179899675,XSGMY6924V
+ROLL092,Sara Mishra,F,15,St. Xavier's High School,"2, Station Road, Pune",8887967512,UIEBU3309I
+ROLL093,Meera Kulkarni,F,16,Navodaya Vidyalaya,"159, Station Road, Ahmedabad",7243549180,EBZFK6154T
+ROLL094,Kavya Kulkarni,F,16,Kendriya Vidyalaya,"215, Gandhi Marg, Lucknow",9975780964,QXSCB5248E
+ROLL095,Vihaan Singh,M,15,Springdales School,"242, Indira Nagar, Jaipur",8185571588,QAAKD3307Y
+ROLL096,Angel Patel,F,15,National Public School,"210, Link Road, Kolkata",7319295201,MLVUU5098P
+ROLL097,Shaurya Sharma,M,16,Delhi Public School,"1, Gandhi Marg, Bengaluru",8135519167,DNZIH0963K
+ROLL098,Tanvi Bose,F,16,National Public School,"62, MG Road, Kolkata",8858006567,CLTQE0316D
+ROLL099,Angel Chopra,F,16,St. Xavier's High School,"34, Station Road, Jaipur",9608563284,QJCQT1175P
+ROLL100,Angel Sharma,F,16,Ryan International School,"138, Park Street, Kolkata",9004426377,KUQMZ8903K
+ROLL101,Aditya Verma,M,16,Sainik School,"44, Gandhi Marg, Hyderabad",8913534220,UBDUR4681S
+ROLL102,Ayaan Patel,M,16,Sainik School,"17, MG Road, Pune",8984998971,GBTMA9626A
+ROLL103,Vivaan Roy,M,15,Bal Bharati Public School,"203, Sector 14, Kolkata",7454309592,EBHUL1581P
+ROLL104,Saanvi Mehta,F,15,Delhi Public School,"69, Sector 14, Bhubaneswar",8025862011,PQBFI8741V
+ROLL105,Ayaan Kumar,M,15,Springdales School,"164, Indira Nagar, Indore",8773451505,ODVUT5311N
+ROLL106,Neha Gupta,F,15,Bharatiya Vidya Bhavan,"183, Civil Lines, Hyderabad",8866103953,EJEGP1763F
+ROLL107,Riya Nair,F,15,Modern High School,"80, Sector 14, Indore",7155013446,AMAEC6848Y
+ROLL108,Karan Chopra,M,16,Springdales School,"201, Indira Nagar, Lucknow",7361972385,MDDHL2165W
+ROLL109,Rohan Singh,M,15,Bal Bharati Public School,"6, Indira Nagar, Jaipur",8403143886,MYQUJ0215D
+ROLL110,Neha Joshi,F,16,St. Xavier's High School,"79, Park Street, Bengaluru",9269520457,QWZNM6201E
+ROLL111,Reyansh Reddy,M,15,Sainik School,"110, Civil Lines, Ahmedabad",9160910316,RZMER0624K
+ROLL112,Ananya Joshi,F,16,Modern High School,"12, Gandhi Marg, Pune",9564877559,QXLCB5105C
+ROLL113,Meera Joshi,F,16,DAV Public School,"222, Link Road, Jaipur",9531933776,XSPIF6373D
+ROLL114,Pranav Kulkarni,M,15,DAV Public School,"171, MG Road, Indore",8612529222,GKFXB5042T
+ROLL115,Vivaan Reddy,M,15,Sainik School,"57, Station Road, Ahmedabad",9339721639,LKDSQ9216B
+ROLL116,Vivaan Mishra,M,16,Modern High School,"149, Civil Lines, Kolkata",8982273424,HCMKT2217T
+ROLL117,Shaurya Reddy,M,15,Ryan International School,"146, Patel Chowk, Kolkata",7825217209,XPOFK5824O
+ROLL118,Ayaan Gupta,M,16,Modern High School,"183, Model Town, Lucknow",7604717059,HSTGI5851S
+ROLL119,Reyansh Bose,M,17,Delhi Public School,"20, Civil Lines, Pune",9684672207,XKBZT5438W
+ROLL120,Kabir Nair,M,15,Delhi Public School,"113, MG Road, Indore",7579918199,VLGOA7912U
+ROLL121,Sneha Iyer,F,15,DAV Public School,"238, Park Street, Chennai",9717820269,ZAREL5594E
+ROLL122,Krishna Kulkarni,M,15,Modern High School,"8, Civil Lines, Nagpur",8295498411,WKUJM6808K
+ROLL123,Angel Patel,F,16,St. Xavier's High School,"10, Link Road, Nagpur",7767032616,NHTSP5266K
+ROLL124,Kabir Bose,M,16,Delhi Public School,"135, Station Road, Chennai",9850611322,TBYRX1363F
+ROLL125,Ananya Verma,F,16,Bharatiya Vidya Bhavan,"13, Gandhi Marg, Chennai",7423552326,QSOUD3567Y
+ROLL126,Siddharth Sharma,M,15,National Public School,"227, Shastri Nagar, Chandigarh",9345873192,PYFTF3262C
+ROLL127,Saanvi Singh,F,15,Springdales School,"99, Nehru Nagar, Nagpur",7211764545,JLNVM5884L
+ROLL128,Anika Joshi,F,19,Bharatiya Vidya Bhavan,"47, Indira Nagar, Nagpur",7765755391,UYVYB8408J
+ROLL129,Rohan Deshmukh,M,18,Ryan International School,"104, Gandhi Marg, Nagpur",7513512505,YCECD1290N
+ROLL130,Reyansh Mishra,M,16,Springdales School,"175, Station Road, Pune",6454048738,ZODJL6208H
+ROLL131,Diya Iyer,F,15,Ryan International School,"12, Civil Lines, Jaipur",7503099090,VNIPR7465R
+ROLL132,Priya Sharma,F,15,Delhi Public School,"169, Indira Nagar, Jaipur",9116793849,LHDUE2497B
+ROLL133,Priya Kumar,F,17,Kendriya Vidyalaya,"201, Patel Chowk, Nagpur",9366563155,DHYQE5117V
+ROLL134,Pooja Das,F,16,Navodaya Vidyalaya,"150, Park Street, Lucknow",7879474324,UEDZO4327V
+ROLL135,Pranav Bose,M,15,Kendriya Vidyalaya,"131, Gandhi Marg, Chennai",7297184780,IIJOE3944E
+ROLL136,Neha Nair,F,15,Sainik School,"68, Park Street, Kolkata",7054682045,YYEZO5628Y
+ROLL137,Reyansh Das,M,17,National Public School,"217, Link Road, Indore",6192955782,ZODOX4679E
+ROLL138,Navya Verma,F,16,Bal Bharati Public School,"136, Indira Nagar, Indore",7954255716,RDAQF3361Q
+ROLL139,Karan Bose,M,16,Kendriya Vidyalaya,"24, MG Road, Chandigarh",9036356421,FYHAN4605G
+ROLL140,Diya Roy,F,15,Kendriya Vidyalaya,"155, Patel Chowk, Jaipur",9228140445,MPNBR3743A
+ROLL141,Vivaan Verma,M,15,Ryan International School,"134, Sector 14, Nagpur",9226980712,HJZWC7498J
+ROLL142,Karan Deshmukh,M,16,Delhi Public School,"154, Station Road, Ahmedabad",6817754839,ESXSK8513Q
+ROLL143,Kavya Mehta,F,15,Sainik School,"234, Indira Nagar, Bengaluru",6217779673,ZBYTC4945W
+ROLL144,Anika Verma,F,16,Ryan International School,"161, Model Town, Ahmedabad",7573532540,OXFVH4835P
+ROLL145,Rahul Patel,M,17,Kendriya Vidyalaya,"8, Nehru Nagar, Hyderabad",9732308705,OMAAG9846J
+ROLL146,Anika Patel,F,15,Sainik School,"207, Shastri Nagar, Lucknow",9212525937,KMRGD2907S
+ROLL147,Shreya Patel,F,15,Bal Bharati Public School,"166, Patel Chowk, Hyderabad",9964171749,MLGRZ8370I
+ROLL148,Angel Mishra,F,15,Springdales School,"214, Model Town, Chandigarh",6580800160,EBIWD1249L
+ROLL149,Vihaan Chopra,M,16,Ryan International School,"151, Indira Nagar, Lucknow",7053666440,BHQBF6751K
+ROLL150,Ayaan Chopra,M,15,Delhi Public School,"51, Link Road, Bhubaneswar",9052908689,WVRHR6058A
+ROLL151,Vikram Verma,M,18,National Public School,"96, MG Road, Chandigarh",6952623709,DHUKX1258Z
+ROLL152,Vikram Patel,M,16,Bharatiya Vidya Bhavan,"25, Shastri Nagar, Lucknow",9592686870,XPVNN5714C
+ROLL153,Sneha Chopra,F,15,Modern High School,"194, Gandhi Marg, Nagpur",9346708639,DDAJR1495K
+ROLL154,Karan Mehta,M,19,Delhi Public School,"46, Station Road, Nagpur",6892965296,EHTDD6632C
+ROLL155,Ira Kumar,F,17,Sainik School,"159, Station Road, Bengaluru",8850939577,LTCAM4106S
+ROLL156,Reyansh Roy,M,15,National Public School,"147, Gandhi Marg, Jaipur",9925586537,BDGBR7792G
+ROLL157,Ayaan Kumar,M,17,Ryan International School,"130, Indira Nagar, Chennai",6590483793,EJCVY9315X
+ROLL158,Priya Nair,F,18,National Public School,"26, Shastri Nagar, Indore",8029439466,PNBVT5791Y
+ROLL159,Ishaan Kulkarni,M,16,Delhi Public School,"194, Civil Lines, Nagpur",6722023713,NZCFN7354D
+ROLL160,Shaurya Patel,M,16,Springdales School,"204, Model Town, Ahmedabad",8103321145,EJJFF1911E
+ROLL161,Aarav Kulkarni,M,17,Springdales School,"86, Nehru Nagar, Chandigarh",9105578047,MJHSC4347V
+ROLL162,Vikram Chopra,M,15,DAV Public School,"162, Gandhi Marg, Nagpur",7513134044,ZLOHW1084V
+ROLL163,Vihaan Patel,M,16,Ryan International School,"249, Park Street, Lucknow",9739746410,JARRK5613W
+ROLL164,Siddharth Gupta,M,17,Kendriya Vidyalaya,"174, Shastri Nagar, Jaipur",9368338891,PCYZB9359D
+ROLL165,Rahul Kumar,M,17,Bal Bharati Public School,"61, Station Road, Chennai",8664133769,GLMTT5789L
+ROLL166,Arjun Sen,M,16,Springdales School,"183, MG Road, Chennai",7327391917,MPKMH7124U
+ROLL167,Aditya Singh,M,16,DAV Public School,"133, Patel Chowk, Jaipur",6947426874,YATVM0163J
+ROLL168,Meera Das,F,16,National Public School,"95, MG Road, Jaipur",9132143455,QCBTT7264I
+ROLL169,Anika Kulkarni,F,16,Springdales School,"38, Indira Nagar, Jaipur",9573856076,OVOAT9814M
+ROLL170,Riya Das,F,16,St. Xavier's High School,"176, Indira Nagar, Kolkata",8165669371,LAERU8143M
+ROLL171,Vikram Mehta,M,16,Bal Bharati Public School,"191, Link Road, Indore",6255554375,MCRRR5485M
+ROLL172,Aarav Bose,M,16,Kendriya Vidyalaya,"226, Civil Lines, Indore",7301491913,GPJRT2051L
+ROLL173,Ishaan Reddy,M,17,Springdales School,"244, Indira Nagar, Jaipur",9753074007,JTAXI0333V
+ROLL174,Pari Kumar,F,16,Delhi Public School,"198, Shastri Nagar, Indore",6866192115,GGICR8115B
+ROLL175,Ananya Reddy,F,16,Sainik School,"172, MG Road, Ahmedabad",9241640615,LWOXG6593M
+ROLL176,Siddharth Nair,M,17,Ryan International School,"40, Park Street, Lucknow",9022775753,ICMRF4861J
+ROLL177,Myra Das,F,16,Sainik School,"174, Model Town, Nagpur",7428565653,JLMWU8520S
+ROLL178,Vikram Gupta,M,17,Bharatiya Vidya Bhavan,"113, Civil Lines, Pune",9687260113,KFTCV0308P
+ROLL179,Shaurya Gupta,M,16,DAV Public School,"110, Patel Chowk, Ahmedabad",7313554459,LJBVN2634I
+ROLL180,Krishna Mehta,M,17,Springdales School,"102, Nehru Nagar, Bhubaneswar",7541340301,QLTEA7852X
+ROLL181,Rohan Kumar,M,16,Bharatiya Vidya Bhavan,"164, Gandhi Marg, Kolkata",9954648400,YGQVW9970G
+ROLL182,Vivaan Patel,M,16,Ryan International School,"179, Station Road, Lucknow",7225147751,JDDRH4380G
+ROLL183,Sneha Kumar,F,17,National Public School,"114, Shastri Nagar, Bhubaneswar",6259577424,VGHER2210Z
+ROLL184,Diya Sharma,F,17,DAV Public School,"29, MG Road, Chennai",7294384972,VMOLQ0112Z
+ROLL185,Ira Nair,F,16,Sainik School,"249, Nehru Nagar, Lucknow",8864678855,HOQBS7083J
+ROLL186,Krishna Iyer,M,17,National Public School,"83, Civil Lines, Chennai",7372289609,WXKJR0971D
+ROLL187,Kabir Bose,M,16,Sainik School,"141, Patel Chowk, Nagpur",9998182787,ONDRP7540T
+ROLL188,Pranav Bose,M,16,Kendriya Vidyalaya,"236, Model Town, Ahmedabad",9452446805,DUIPK7241F
+ROLL189,Aadhya Reddy,F,17,Springdales School,"187, Sector 14, Chennai",8684458809,FHKWB5615P
+ROLL190,Aditya Nair,M,17,DAV Public School,"88, Indira Nagar, Bengaluru",8873984325,RZWYJ7809T
+ROLL191,Riya Verma,F,16,Navodaya Vidyalaya,"9, Link Road, Jaipur",7543600741,ATUBX6236W
+ROLL192,Meera Chopra,F,17,Ryan International School,"168, Shastri Nagar, Bengaluru",7409261619,JVDWW3939I
+ROLL193,Siddharth Nair,M,17,Ryan International School,"209, Indira Nagar, Ahmedabad",8030660677,HYTHW1438U
+ROLL194,Pranav Nair,M,16,Delhi Public School,"110, Indira Nagar, Bhubaneswar",9670412606,KAWVY4487D
+ROLL195,Vivaan Das,M,16,Bal Bharati Public School,"90, Indira Nagar, Jaipur",6941037138,VSNJP8740B
+ROLL196,Meera Verma,F,17,DAV Public School,"69, Nehru Nagar, Indore",7388660561,QELQA2351H
+ROLL197,Atharv Gupta,M,17,Modern High School,"80, Indira Nagar, Pune",8761468017,NZVTW6734X
+ROLL198,Ayaan Reddy,M,16,Springdales School,"89, Civil Lines, Bhubaneswar",9347262672,DEPIH0333S
+ROLL199,Meera Bose,F,17,Delhi Public School,"31, Model Town, Jaipur",6863557208,FYYQQ9917F
+ROLL200,Sneha Bhat,F,16,National Public School,"133, MG Road, Chandigarh",7414559991,BQPDY1505Y
+ROLL201,Pari Singh,F,16,Modern High School,"125, Model Town, Kolkata",9367970020,XLRDS1872P
+ROLL202,Anika Iyer,F,16,Bal Bharati Public School,"103, Patel Chowk, Ahmedabad",6932774465,JLFFV7117A
+ROLL203,Sneha Sharma,F,17,Bal Bharati Public School,"17, Civil Lines, Jaipur",7235285368,HGQXJ6401K
+ROLL204,Anika Roy,F,17,Bal Bharati Public School,"90, Civil Lines, Lucknow",6349229160,ZKFJL5050H
+ROLL205,Sneha Singh,F,16,Bal Bharati Public School,"179, Gandhi Marg, Chennai",7177195771,MJPRU7805M
+ROLL206,Myra Iyer,F,17,Springdales School,"126, Station Road, Kolkata",7787183452,HKJZO5259O
+ROLL207,Ananya Mishra,F,16,Modern High School,"19, Nehru Nagar, Indore",6450811786,DINDD0188X
+ROLL208,Diya Deshmukh,F,16,Bharatiya Vidya Bhavan,"241, Gandhi Marg, Pune",6250824319,JLXGV9541X
+ROLL209,Angel Gupta,F,16,Ryan International School,"51, Park Street, Pune",6597434720,ZTDWR7012B
+ROLL210,Pooja Sen,F,17,Delhi Public School,"178, Station Road, Lucknow",8160250488,MEMDX4495O
+ROLL211,Sara Singh,F,19,DAV Public School,"45, Civil Lines, Pune",8350253645,MVWDC8115I
+ROLL212,Ayaan Sharma,M,17,Sainik School,"222, Station Road, Kolkata",9977571905,ORFZA7192P
+ROLL213,Navya Mishra,F,16,National Public School,"210, Indira Nagar, Nagpur",6906871524,RXARR3598E
+ROLL214,Shaurya Kumar,M,18,Sainik School,"236, Shastri Nagar, Chennai",6912028484,ALSMQ2630T
+ROLL215,Saanvi Kumar,F,17,Sainik School,"112, Shastri Nagar, Chennai",6556350612,YITTY5206K
+ROLL216,Meera Mehta,F,17,Sainik School,"11, Gandhi Marg, Bhubaneswar",8938342917,UTOPC2273A
+ROLL217,Priya Bose,F,17,DAV Public School,"25, Park Street, Indore",6114459232,WEUHT6144Z
+ROLL218,Shaurya Sharma,M,18,National Public School,"101, Gandhi Marg, Chennai",6083762817,XXPJC3143I
+ROLL219,Ananya Kumar,F,17,Sainik School,"86, Nehru Nagar, Lucknow",8302819855,OKTVP4403O
+ROLL220,Anika Chopra,F,17,Kendriya Vidyalaya,"17, Nehru Nagar, Chandigarh",6481089183,RQSYN6040Z
+ROLL221,Myra Verma,F,17,Sainik School,"48, Station Road, Bhubaneswar",6528009419,MDDXV5200B
+ROLL222,Ananya Bhat,F,17,Bal Bharati Public School,"114, Gandhi Marg, Indore",8190947434,NNKMS8357A
+ROLL223,Sneha Sen,F,16,National Public School,"83, MG Road, Bengaluru",8212806224,CREEK0825O
+ROLL224,Shaurya Joshi,M,18,St. Xavier's High School,"206, Park Street, Lucknow",9021185687,TLVIX8209I
+ROLL225,Shreya Mehta,F,16,Navodaya Vidyalaya,"180, Park Street, Jaipur",9735495313,WCNAD1468X
+ROLL226,Ananya Mishra,F,18,National Public School,"82, Sector 14, Ahmedabad",7082843521,PMQZJ6633E
+ROLL227,Tanvi Gupta,F,17,Kendriya Vidyalaya,"93, Civil Lines, Indore",7628909287,DEVSE0412U
+ROLL228,Krishna Verma,M,17,Bharatiya Vidya Bhavan,"194, MG Road, Chandigarh",8991237357,WOCUD4197O
+ROLL229,Pranav Sharma,M,18,Sainik School,"121, Link Road, Bengaluru",8955198434,ZMWPF5800U
+ROLL230,Kavya Bose,F,17,St. Xavier's High School,"85, Civil Lines, Chennai",6060436831,WLKMP7903Q
+ROLL231,Navya Sen,F,17,St. Xavier's High School,"122, Model Town, Bengaluru",8017115307,PPRVM7543C
+ROLL232,Pranav Patel,M,17,National Public School,"218, Park Street, Jaipur",9533974643,GQXDQ6441X
+ROLL233,Shaurya Bhat,M,17,Bharatiya Vidya Bhavan,"51, Shastri Nagar, Ahmedabad",8251361799,EIGFX3686E
+ROLL234,Shaurya Reddy,M,16,Ryan International School,"202, Nehru Nagar, Ahmedabad",9875138661,WSKKY6349F
+ROLL235,Ishaan Mehta,M,16,Delhi Public School,"161, Shastri Nagar, Ahmedabad",9172918076,QHTRD1614P
+ROLL236,Ishaan Joshi,M,16,Sainik School,"207, Park Street, Kolkata",8422021037,HFBAW3188B
+ROLL237,Shaurya Mishra,M,17,Kendriya Vidyalaya,"185, Park Street, Pune",7843514866,UICFO4977Y
+ROLL238,Sara Bose,F,16,St. Xavier's High School,"167, Gandhi Marg, Ahmedabad",7470021381,WGDRN6794O
+ROLL239,Pari Gupta,F,17,Sainik School,"26, Sector 14, Lucknow",6580564091,ZTZUP8155F
+ROLL240,Pranav Mishra,M,18,St. Xavier's High School,"98, Sector 14, Chandigarh",9112167722,QWXEH4570U
+ROLL241,Sai Bhat,M,17,Delhi Public School,"157, Model Town, Jaipur",7035400086,JVDFZ7084J
+ROLL242,Karan Das,M,17,St. Xavier's High School,"60, MG Road, Jaipur",9101208334,NCJTJ6174H
+ROLL243,Advik Bose,M,16,Bharatiya Vidya Bhavan,"179, Gandhi Marg, Indore",8051834242,DLXXY5694Y
+ROLL244,Aarav Das,M,16,Navodaya Vidyalaya,"114, Indira Nagar, Chandigarh",8516068472,AUYCI9107V
+ROLL245,Sara Gupta,F,18,St. Xavier's High School,"70, Sector 14, Bengaluru",6884584840,XDOZZ7894V
+ROLL246,Pranav Chopra,M,16,Kendriya Vidyalaya,"199, Park Street, Jaipur",6598661719,SWSII8961M
+ROLL247,Vikram Roy,M,17,Navodaya Vidyalaya,"233, Model Town, Bengaluru",7814949682,LFOUQ6874G
+ROLL248,Kabir Kulkarni,M,22,National Public School,"233, Patel Chowk, Kolkata",6055859075,WCNKS8552Q
+ROLL249,Kabir Gupta,M,18,Kendriya Vidyalaya,"207, Patel Chowk, Pune",9115591177,ONTEA7527X
+ROLL250,Rahul Deshmukh,M,16,National Public School,"150, Gandhi Marg, Indore",8826541466,KNTVG5179O
+ROLL251,Sai Patel,M,18,Sainik School,"17, Nehru Nagar, Ahmedabad",9083279808,HTLZU9586R
+ROLL252,Ishaan Mehta,M,16,Sainik School,"178, Indira Nagar, Jaipur",8388692377,VGHRV5137D
+ROLL253,Vikram Roy,M,18,DAV Public School,"44, Nehru Nagar, Chennai",8246128778,IPVJC7800E
+ROLL254,Aditya Singh,M,16,Sainik School,"151, Link Road, Jaipur",6513518801,MLJNP5324N
+ROLL255,Ishaan Singh,M,17,DAV Public School,"247, Park Street, Kolkata",7824972856,ZRYTK1544W
+ROLL256,Reyansh Nair,M,17,Modern High School,"40, Link Road, Ahmedabad",6624494538,NNSLA1591N
+ROLL257,Aadhya Verma,F,17,Modern High School,"69, Sector 14, Bengaluru",8762315986,CJHND3320E
+ROLL258,Ayaan Deshmukh,M,19,Bal Bharati Public School,"157, Civil Lines, Hyderabad",7240770966,DPBXX2841L
+ROLL259,Vikram Patel,M,18,Ryan International School,"49, Sector 14, Chandigarh",6269772884,BBMIL3388E
+ROLL260,Pooja Joshi,F,17,Delhi Public School,"13, Park Street, Bengaluru",7468315683,TNLLL8376N
+ROLL261,Tanvi Gupta,F,18,Bharatiya Vidya Bhavan,"157, Shastri Nagar, Bhubaneswar",8210968278,KXIBR4201A
+ROLL262,Advik Deshmukh,M,18,Bal Bharati Public School,"47, Link Road, Lucknow",8152088431,OUSOD5165B
+ROLL263,Advik Singh,M,18,Navodaya Vidyalaya,"160, Indira Nagar, Jaipur",6692430751,YNTNA6592G
+ROLL264,Pari Sharma,F,17,Modern High School,"84, MG Road, Pune",7664933165,GSXLU6408A
+ROLL265,Ananya Joshi,F,18,National Public School,"63, MG Road, Lucknow",8012871630,IEANJ0952F
+ROLL266,Ayaan Iyer,M,18,Ryan International School,"56, Station Road, Jaipur",8284835410,GCHKE6300M
+ROLL267,Rahul Kulkarni,M,17,St. Xavier's High School,"234, Shastri Nagar, Kolkata",6411654819,CDXGY8025H
+ROLL268,Diya Bose,F,18,Sainik School,"45, Station Road, Indore",8459437746,MTKCB4444H
+ROLL269,Ayaan Reddy,M,18,DAV Public School,"135, MG Road, Chandigarh",7304275177,XAOPC7615O
+ROLL270,Pooja Nair,F,18,Navodaya Vidyalaya,"169, Civil Lines, Nagpur",7664930130,CQFZJ9754R
+ROLL271,Pooja Mehta,F,19,Springdales School,"27, Gandhi Marg, Jaipur",8750072831,LAMVH9094T
+ROLL272,Riya Bhat,F,18,Delhi Public School,"61, Indira Nagar, Hyderabad",8182275389,GRZVF8215C
+ROLL273,Ira Kulkarni,F,18,Navodaya Vidyalaya,"44, Shastri Nagar, Jaipur",8947198029,HKDDO2469K
+ROLL274,Vikram Mehta,M,17,Navodaya Vidyalaya,"149, Nehru Nagar, Chennai",7751360825,WYQZS2632T
+ROLL275,Sneha Bose,F,17,Modern High School,"103, MG Road, Chandigarh",6501801412,IXDXP0015W
+ROLL276,Pooja Iyer,F,17,National Public School,"125, Park Street, Kolkata",7260415674,STNUQ0086V
+ROLL277,Neha Kulkarni,F,18,Bal Bharati Public School,"111, Patel Chowk, Chandigarh",6562746789,DZJPK8891L
+ROLL278,Krishna Singh,M,18,Navodaya Vidyalaya,"41, Sector 14, Jaipur",8720429306,YLFAH9306J
+ROLL279,Myra Mehta,F,18,Kendriya Vidyalaya,"50, Civil Lines, Hyderabad",6861057122,VFZZA4760U
+ROLL280,Rohan Singh,M,18,Bal Bharati Public School,"191, Indira Nagar, Ahmedabad",8208883641,KWOMO6565C
+ROLL281,Krishna Kulkarni,M,17,Delhi Public School,"130, Link Road, Nagpur",6016389273,PTDYW8728A
+ROLL282,Aditya Das,M,17,National Public School,"151, Patel Chowk, Bengaluru",8149238767,ZSNGO4969B
+ROLL283,Angel Kumar,F,18,Modern High School,"41, Model Town, Jaipur",6179819454,WIVKD5450X
+ROLL284,Ira Roy,F,18,National Public School,"60, Shastri Nagar, Chennai",9768878448,FHKLA1050X
+ROLL285,Riya Patel,F,17,Springdales School,"31, Station Road, Hyderabad",9023767559,FRYXF3060N
+ROLL286,Arjun Nair,M,17,Ryan International School,"161, Link Road, Chennai",8566474661,VPQIG1230K
+ROLL287,Angel Mishra,F,18,National Public School,"5, Shastri Nagar, Chennai",6095441733,NGBPL0419B
+ROLL288,Pari Gupta,F,17,National Public School,"197, Indira Nagar, Nagpur",8026424848,JXSUB8064D
+ROLL289,Aditya Joshi,M,18,St. Xavier's High School,"104, Civil Lines, Indore",9397040587,ROHJC7256A
+ROLL290,Pranav Roy,M,18,Modern High School,"164, Civil Lines, Chandigarh",8856438883,LMLQC6605S
+ROLL291,Siddharth Kulkarni,M,18,National Public School,"111, Patel Chowk, Pune",9734060367,FCPBU1562N
+ROLL292,Sneha Verma,F,17,St. Xavier's High School,"203, Park Street, Hyderabad",8701177161,MQEDB1556L
+ROLL293,Navya Joshi,F,18,DAV Public School,"144, Park Street, Hyderabad",9281370661,IXUDI3305V
+ROLL294,Priya Chopra,F,17,Ryan International School,"61, Link Road, Chandigarh",9455907545,DGVOB3962C
+ROLL295,Aarav Chopra,M,18,Delhi Public School,"53, Civil Lines, Bhubaneswar",7618166384,IRSZP3596N
+ROLL296,Advik Deshmukh,M,17,Ryan International School,"170, Patel Chowk, Pune",7299414772,ICWXM9664G
+ROLL297,Aadhya Sen,F,19,Ryan International School,"105, Model Town, Hyderabad",8796262369,GTYIT2193C
+ROLL298,Sara Mishra,F,18,Sainik School,"125, Station Road, Jaipur",7563134564,JODLQ9391J
+ROLL299,Sneha Bose,F,18,Bharatiya Vidya Bhavan,"120, Nehru Nagar, Indore",8840130027,EXSIO1089A
+ROLL300,Siddharth Bhat,M,18,DAV Public School,"19, Gandhi Marg, Indore",8610725346,VDRXI2433F
+ROLL301,Angel Deshmukh,F,18,Sainik School,"80, Station Road, Ahmedabad",7752772693,YZZWW0197G
+ROLL302,Ayaan Kumar,M,17,Ryan International School,"164, MG Road, Jaipur",8907288426,NSILQ9758J
+ROLL303,Sneha Deshmukh,F,17,National Public School,"68, Nehru Nagar, Jaipur",8756792161,UIBUW8982C
+ROLL304,Aadhya Mishra,F,17,Kendriya Vidyalaya,"113, Patel Chowk, Chennai",7710221804,UUPEK8735F
+ROLL305,Shaurya Mishra,M,19,Bharatiya Vidya Bhavan,"120, Park Street, Pune",7095768375,IJSSM2495B
+ROLL306,Anika Kulkarni,F,18,Kendriya Vidyalaya,"179, Shastri Nagar, Ahmedabad",6732105450,FXLGF4318I
+ROLL307,Arjun Bhat,M,20,Bharatiya Vidya Bhavan,"90, Nehru Nagar, Pune",7863296457,ODCLJ5464O
+ROLL308,Siddharth Sharma,M,19,Sainik School,"60, Nehru Nagar, Chennai",6132692083,LJMHA4209J
+ROLL309,Advik Chopra,M,19,Navodaya Vidyalaya,"66, Park Street, Chandigarh",6352983840,VNQUY0002G
+ROLL310,Tanvi Sharma,F,19,National Public School,"135, Station Road, Pune",7300975626,RGTTV1618W
+ROLL311,Saanvi Joshi,F,19,Delhi Public School,"3, Indira Nagar, Chennai",7841579769,TXAHV7445U
+ROLL312,Pari Kulkarni,F,19,Ryan International School,"89, Nehru Nagar, Ahmedabad",7070012089,ARZYW2722S
+ROLL313,Sai Verma,M,19,Delhi Public School,"115, Gandhi Marg, Jaipur",9364065667,UTSLU3176G
+ROLL314,Myra Mishra,F,19,Navodaya Vidyalaya,"46, Civil Lines, Jaipur",6709173074,LWADW3746L
+ROLL315,Ira Gupta,F,19,Ryan International School,"167, Indira Nagar, Lucknow",9801277826,IKRKU5307E
+ROLL316,Pooja Roy,F,19,Bharatiya Vidya Bhavan,"53, Patel Chowk, Ahmedabad",8697739551,DYIQP6892M
+ROLL317,Ira Mishra,F,18,Kendriya Vidyalaya,"194, Link Road, Nagpur",6535027729,BKMIZ6316F
+ROLL318,Myra Joshi,F,18,Modern High School,"141, Civil Lines, Chennai",7128117889,ARMEB9226C
+ROLL319,Myra Patel,F,17,Navodaya Vidyalaya,"207, Gandhi Marg, Lucknow",9606215936,LJAIX3914X
+ROLL320,Neha Sharma,F,18,Bal Bharati Public School,"97, Link Road, Hyderabad",7169346355,BYWDF4746J
+ROLL321,Riya Verma,F,17,National Public School,"147, Nehru Nagar, Kolkata",8891377623,PNRHA1038Q
+ROLL322,Meera Singh,F,17,St. Xavier's High School,"137, Patel Chowk, Kolkata",8843351688,IOMMB0693W
+ROLL323,Saanvi Verma,F,17,Springdales School,"176, Indira Nagar, Bhubaneswar",7817678868,UKVWK1643V
+ROLL324,Aadhya Singh,F,17,Modern High School,"181, Civil Lines, Ahmedabad",9720285613,EOKYG8262C
+ROLL325,Navya Sharma,F,17,Bharatiya Vidya Bhavan,"58, Indira Nagar, Chandigarh",8150302996,SSFMZ5901Y
+ROLL326,Vikram Nair,M,18,Modern High School,"59, Link Road, Chandigarh",7419697432,UKEFB0664K
+ROLL327,Ayaan Nair,M,17,Navodaya Vidyalaya,"89, Shastri Nagar, Chennai",9222657398,TWKAC9374C
+ROLL328,Rohan Reddy,M,17,Navodaya Vidyalaya,"157, Nehru Nagar, Chennai",6937588251,CRSLM2186F
+ROLL329,Tanvi Gupta,F,17,National Public School,"1, Indira Nagar, Ahmedabad",9368539538,HNKCT6132B
+ROLL330,Pooja Kumar,F,17,St. Xavier's High School,"87, Shastri Nagar, Nagpur",9780842521,XNLBQ5661W
+ROLL331,Atharv Iyer,M,18,Bal Bharati Public School,"14, Civil Lines, Bhubaneswar",7371287442,IBAUT9320N
+ROLL332,Shreya Bhat,F,17,Modern High School,"67, Link Road, Hyderabad",7642151581,AAVRB9086X
+ROLL333,Ananya Iyer,F,18,Sainik School,"47, Shastri Nagar, Jaipur",7219550762,EKCIO1259D
+ROLL334,Sara Reddy,F,18,Navodaya Vidyalaya,"172, Indira Nagar, Jaipur",6264424157,GCIAR0226I
+ROLL335,Tanvi Sharma,F,18,Bharatiya Vidya Bhavan,"62, Model Town, Jaipur",8169503105,QJBFH5915S
+ROLL336,Sara Chopra,F,17,National Public School,"45, Indira Nagar, Hyderabad",9861958570,EYPZS6963U
+ROLL337,Priya Mishra,F,19,Delhi Public School,"201, Gandhi Marg, Indore",7950964486,TRZRB0945X
+ROLL338,Navya Patel,F,17,DAV Public School,"122, MG Road, Kolkata",9287357760,GPZGQ8377T
+ROLL339,Tanvi Singh,F,18,Kendriya Vidyalaya,"145, Gandhi Marg, Hyderabad",7279055207,CDMFJ6279O
+ROLL340,Ananya Das,F,17,Delhi Public School,"250, Patel Chowk, Nagpur",6510663316,TIHQT5962A
+ROLL341,Shreya Reddy,F,19,Ryan International School,"84, Link Road, Pune",8255693255,FTIFB9986H
+ROLL342,Karan Verma,M,18,Springdales School,"60, Patel Chowk, Ahmedabad",7352337786,PJILA8016E
+ROLL343,Atharv Bose,M,18,Modern High School,"167, Park Street, Pune",7461243567,YDEOU2544F
+ROLL344,Sneha Sen,F,17,Bal Bharati Public School,"233, Nehru Nagar, Jaipur",7368846023,SGEGH4627C
+ROLL345,Saanvi Mehta,F,18,DAV Public School,"247, Gandhi Marg, Hyderabad",6794629071,YJJMK6419P
+ROLL346,Ira Sharma,F,18,Modern High School,"241, Shastri Nagar, Indore",9426820552,AJWTX5172O
+ROLL347,Pranav Deshmukh,M,18,Sainik School,"191, Shastri Nagar, Chandigarh",7636902364,HHOMI7190Q
+ROLL348,Vihaan Joshi,M,18,Delhi Public School,"11, MG Road, Bengaluru",7570028939,SJKKK7339C
+ROLL349,Meera Kulkarni,F,17,Modern High School,"38, Shastri Nagar, Kolkata",8294401555,KBXKO1429X
+ROLL350,Arjun Joshi,M,18,Sainik School,"59, Station Road, Indore",8989885695,JSQJB3424L
+ROLL351,Sai Mehta,M,19,DAV Public School,"127, MG Road, Chandigarh",7794450106,QRSQG4626V
+ROLL352,Krishna Bhat,M,17,National Public School,"215, Sector 14, Lucknow",7623950820,VAUQX3595G
+ROLL353,Siddharth Deshmukh,M,18,National Public School,"217, Link Road, Bengaluru",8094382969,WELRN5857Y
+ROLL354,Kabir Joshi,M,19,St. Xavier's High School,"57, MG Road, Chennai",9722228837,WSCQU3179M
+ROLL355,Karan Kumar,M,17,Navodaya Vidyalaya,"246, Station Road, Pune",6966675046,SAEMC7442N
+ROLL356,Ira Singh,F,18,Delhi Public School,"131, Model Town, Indore",9885217537,EJSFE9481B
+ROLL357,Saanvi Kumar,F,17,Modern High School,"123, Model Town, Nagpur",7074553619,TVEZW4916C
+ROLL358,Pooja Singh,F,17,Sainik School,"128, Park Street, Nagpur",9306313812,HJHIP4610Y
+ROLL359,Kabir Chopra,M,18,Navodaya Vidyalaya,"239, Civil Lines, Lucknow",8463427382,YRUBF7359I
+ROLL360,Shreya Mishra,F,18,Bharatiya Vidya Bhavan,"205, Gandhi Marg, Nagpur",7596878581,YMILJ8989V
+ROLL361,Ira Sharma,F,18,Bal Bharati Public School,"167, Civil Lines, Indore",7404186534,KPZWU0848E
+ROLL362,Rohan Roy,M,18,Navodaya Vidyalaya,"160, Civil Lines, Bengaluru",8553608464,ADNYT2468Q
+ROLL363,Anika Deshmukh,F,18,Delhi Public School,"9, Indira Nagar, Nagpur",8235834366,KEZYV0308K
+ROLL364,Navya Sen,F,17,National Public School,"133, Civil Lines, Nagpur",7923574064,RGMTU3994V
+ROLL365,Myra Roy,F,17,Bal Bharati Public School,"222, Park Street, Hyderabad",7869464903,WXTHF1558Q
+ROLL366,Krishna Bhat,M,18,Ryan International School,"221, Shastri Nagar, Hyderabad",8322624835,AMCVZ9489P
+ROLL367,Krishna Bose,M,18,St. Xavier's High School,"36, Model Town, Kolkata",9410769701,RGFTR0471K
+ROLL368,Aadhya Mehta,F,17,Bal Bharati Public School,"83, Link Road, Bengaluru",6094075916,XTFGM8115X
+ROLL369,Navya Patel,F,18,Kendriya Vidyalaya,"40, Station Road, Lucknow",6683226180,MUIFO9039X
+ROLL370,Angel Joshi,F,18,Bharatiya Vidya Bhavan,"163, Civil Lines, Lucknow",8834952496,TJQOW8210C
+ROLL371,Neha Bose,F,19,Bharatiya Vidya Bhavan,"28, Sector 14, Ahmedabad",7547846594,IPEYO1337J
+ROLL372,Ayaan Deshmukh,M,18,DAV Public School,"219, MG Road, Chennai",7843230883,BNWZI3675T
+ROLL373,Neha Kulkarni,F,17,Ryan International School,"193, MG Road, Lucknow",9564727757,PCAWI8226E
+ROLL374,Aadhya Patel,F,17,National Public School,"158, Sector 14, Bhubaneswar",8184276820,PDRUS5391W
+ROLL375,Sara Singh,F,18,Ryan International School,"166, Sector 14, Kolkata",7576626521,OQFHZ0817X
+ROLL376,Priya Singh,F,18,Delhi Public School,"245, Patel Chowk, Chennai",6126626100,YFTYU8728F
+ROLL377,Sara Chopra,F,20,Navodaya Vidyalaya,"87, Indira Nagar, Pune",6112772143,ZOIRZ7352W
+ROLL378,Meera Deshmukh,F,18,Delhi Public School,"44, Indira Nagar, Bengaluru",8743600712,XSOCI7809J
+ROLL379,Riya Mehta,F,18,Modern High School,"211, Park Street, Nagpur",9041888172,LEDSH1277A
+ROLL380,Meera Joshi,F,17,Springdales School,"106, Civil Lines, Ahmedabad",9291706239,JWCUW3961B
+ROLL381,Siddharth Roy,M,18,DAV Public School,"151, Indira Nagar, Hyderabad",8177514230,CZEBZ6596M
+ROLL382,Atharv Kulkarni,M,18,St. Xavier's High School,"52, Sector 14, Lucknow",7924075329,GDKHP1779V
+ROLL383,Krishna Das,M,17,Delhi Public School,"73, Shastri Nagar, Chandigarh",9617246397,RUWQH6310P
+ROLL384,Krishna Singh,M,19,Bharatiya Vidya Bhavan,"180, Indira Nagar, Hyderabad",6067712977,QXFPZ4605M
+ROLL385,Vihaan Gupta,M,18,Sainik School,"234, Indira Nagar, Ahmedabad",9703720755,MQLOC0971W
+ROLL386,Ira Reddy,F,18,DAV Public School,"95, Model Town, Chandigarh",9113728950,AONVM5577D
+ROLL387,Riya Iyer,F,18,Bal Bharati Public School,"94, Link Road, Ahmedabad",7485475786,TFRDW6043B
+ROLL388,Navya Gupta,F,19,Sainik School,"128, Model Town, Pune",8727653545,DFEOW0953R
+ROLL389,Neha Kumar,F,18,St. Xavier's High School,"166, Link Road, Jaipur",8361508182,EZRGB9925E
+ROLL390,Tanvi Mehta,F,18,Bharatiya Vidya Bhavan,"164, Gandhi Marg, Chennai",9106346502,PSNZJ5208H
+ROLL391,Vikram Das,M,20,Modern High School,"13, Indira Nagar, Lucknow",6096984637,ADWFD5527N
+ROLL392,Vihaan Gupta,M,17,Modern High School,"101, Indira Nagar, Ahmedabad",9870657802,BGJXK0246R
+ROLL393,Ishaan Singh,M,21,St. Xavier's High School,"165, Civil Lines, Bengaluru",6123165955,FQHQQ7565F
+ROLL394,Atharv Iyer,M,18,Bharatiya Vidya Bhavan,"85, MG Road, Bengaluru",6756741755,KDZLA6011R
+ROLL395,Ishaan Sharma,M,19,Sainik School,"167, Civil Lines, Jaipur",7559959846,KICXU1720H

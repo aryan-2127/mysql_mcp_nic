@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E2B22">
+  <meta name="description" content="Local student records workspace">
+  <title>Student records</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/icons.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Student records overview">
+        <span class="brand-mark">S</span><span class="brand-copy"><strong>Student records</strong><small>Local workspace</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Workspace pages">
+        <button class="nav-button active" type="button" data-page="overview"><span data-icon="layout-dashboard"></span><span class="nav-text">Overview</span></button>
+        <button class="nav-button" type="button" data-page="chat"><span data-icon="messages-square"></span><span class="nav-text">Ask records</span></button>
+        <button class="nav-button" type="button" data-page="architecture"><span data-icon="database"></span><span class="nav-text">Table architecture</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="connection-summary" id="open-connection" type="button">
+          <span class="connection-status-icon" data-icon="database"></span>
+          <span class="connection-copy"><strong id="connection-label">Connect to MySQL</strong><small id="connection-description">Connection required</small></span>
+          <span class="connection-edit" data-icon="settings-2"></span>
+        </button>
+        <div class="sidebar-footer">STUDENT RECORDS <span>LOCAL</span></div>
+      </div>
+      <button class="sidebar-collapse" id="collapse-sidebar" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><span data-icon="panel-left-close"></span></button>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="current-page-label">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="model-label"><span class="model-dot"></span>qwen2.5:3b</span>
+          <button class="icon-button" id="refresh-data" type="button" title="Refresh data" aria-label="Refresh data"><span data-icon="refresh-cw"></span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-view active" id="page-overview" aria-labelledby="overview-title">
+          <div class="page-heading compact-heading">
+            <div><div class="eyebrow">STUDENT DATA</div><h1 id="overview-title">Overview</h1><p>A current view of the records in your database.</p></div>
+            <div class="last-updated"><span class="status-dot" aria-hidden="true"></span><span id="data-updated">Checking database</span></div>
+          </div>
+          <div class="status-message hidden" id="overview-error" role="alert"></div>
+          <div class="metric-grid" id="overview-metrics" aria-live="polite">
+            <article class="metric-card"><div class="metric-heading"><span>Total students</span><span class="metric-index">01</span></div><strong class="metric-value" id="total-students">—</strong><span class="metric-caption">Student records</span></article>
+            <article class="metric-card"><div class="metric-heading"><span>Female</span><span class="metric-index">F</span></div><strong class="metric-value" id="female-students">—</strong><span class="metric-caption">Recorded sex</span></article>
+            <article class="metric-card"><div class="metric-heading"><span>Male</span><span class="metric-index">M</span></div><strong class="metric-value" id="male-students">—</strong><span class="metric-caption">Recorded sex</span></article>
+            <article class="metric-card"><div class="metric-heading"><span>Average age</span><span class="metric-index" data-icon="chart-no-axes-column-increasing"></span></div><strong class="metric-value" id="average-age">—</strong><span class="metric-caption">Years</span></article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="card school-card" aria-labelledby="schools-title">
+              <div class="card-heading school-heading"><div><div class="eyebrow">ENROLMENT</div><h2 id="schools-title">Students by school</h2><p id="school-count-label">All schools</p></div>
+                <label class="compact-select-label" for="school-sort">Sort by<select id="school-sort"><option value="count-desc">Most students</option><option value="count-asc">Fewest students</option><option value="name-asc">School name A–Z</option><option value="name-desc">School name Z–A</option></select></label>
+              </div>
+              <div id="school-chart" class="school-chart" aria-live="polite"><div class="loading-state"><span class="spinner"></span>Loading school totals</div></div>
+              <div class="chart-footer"><span>Students in each school</span><span>Choose a school to view its student list</span></div>
+            </section>
+            <section class="card coverage-card" aria-labelledby="coverage-title">
+              <div class="eyebrow">RECORD QUALITY</div><h2 id="coverage-title">Data coverage</h2><p class="section-description">Completeness and linked records from MySQL.</p>
+              <div class="coverage-list" id="coverage-list"><div class="loading-state"><span class="spinner"></span>Checking coverage</div></div>
+            </section>
+          </div>
+
+          <section class="table-overview-section" aria-labelledby="table-counts-title">
+            <div class="section-heading"><div><div class="eyebrow">DATABASE CONTENTS</div><h2 id="table-counts-title">Tables at a glance</h2></div><button class="text-link" type="button" data-go="architecture">View architecture <span data-icon="arrow-right"></span></button></div>
+            <div class="table-count-grid" id="table-counts"><div class="loading-state"><span class="spinner"></span>Loading tables</div></div>
+          </section>
+        </section>
+
+        <section class="page-view chat-view" id="page-chat" aria-labelledby="chat-title">
+          <div class="page-heading chat-heading"><div><div class="eyebrow">STUDENT DATA / ASSISTANT</div><h1 id="chat-title">Ask records</h1><p>Ask in plain language. Review the SQL and source table with each answer.</p></div>
+            <div class="chat-toolbar"><button id="retry-chat" class="button button-secondary hidden" type="button"><span data-icon="rotate-ccw"></span>Retry</button><button id="clear-chat" class="button button-secondary" type="button"><span data-icon="trash-2"></span>Clear chat</button></div>
+          </div>
+          <div class="chat-error hidden" id="chat-error" role="alert"></div>
+          <section class="chat-workspace" aria-label="Student records conversation">
+            <div class="chat-scroll" id="chat-messages" aria-live="polite" aria-relevant="additions text">
+              <article class="chat-welcome"><div class="welcome-mark">S</div><div><h2>What would you like to know?</h2><p>Lookups are read-only. For updates, you’ll review the exact SQL and before/after values before confirmation.</p></div></article>
+              <div class="suggested-questions" id="suggested-questions"><button class="suggestion-button" type="button" data-prompt="Find the mobile number for roll no ROLL001"><span data-icon="search"></span>Find a student’s mobile</button><button class="suggestion-button" type="button" data-prompt="How many students are in each school?"><span data-icon="chart-no-axes-column-increasing"></span>Count students by school</button><button class="suggestion-button" type="button" data-prompt="Show the academic details for roll no ROLL001"><span data-icon="book-open-check"></span>View academic details</button></div>
+            </div>
+            <form class="composer" id="chat-form">
+              <textarea id="chat-input" rows="1" aria-label="Ask about student records" placeholder="Ask about student records…"></textarea>
+              <div class="composer-footer"><span class="composer-hint">Enter to send <span>·</span> Shift + Enter for a new line</span><div class="composer-actions"><button id="stop-chat" class="button button-secondary hidden" type="button"><span data-icon="square"></span>Stop</button><button id="send-chat" class="button button-primary" type="submit"><span data-icon="arrow-up"></span>Send</button></div></div>
+            </form>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-architecture" aria-labelledby="architecture-title">
+          <div class="page-heading"><div class="eyebrow">STUDENT DATA / STRUCTURE</div><h1 id="architecture-title">Table architecture</h1><p>Live columns and row counts from your MySQL database.</p></div>
+          <div class="status-message hidden" id="architecture-error" role="alert"></div>
+          <section class="relationship-card" aria-labelledby="relationship-title">
+            <div class="relationship-intro"><div class="eyebrow">SHARED STUDENT KEY</div><h2 id="relationship-title">One student, three related tables.</h2><p><code>roll_no</code> links the CSV records. The import does not add MySQL foreign-key constraints.</p></div>
+            <div class="relationship-map" aria-label="students joins to student family and academic tables by roll number">
+              <article class="relationship-node root-node"><span class="node-kind">STUDENT RECORD</span><strong>students</strong><small>roll_no · name · contact</small></article>
+              <div class="relationship-children"><div class="relationship-edge"><span class="join-label">roll_no</span><article class="relationship-node"><span class="node-kind">RELATED DETAILS</span><strong>student_family</strong><small>roll_no · family information</small></article></div><div class="relationship-edge"><span class="join-label">roll_no</span><article class="relationship-node"><span class="node-kind">RELATED DETAILS</span><strong>student_academics</strong><small>roll_no · academic information</small></article></div></div>
+            </div>
+          </section>
+          <section class="schema-section"><div class="schema-heading"><div><div class="eyebrow">LIVE MYSQL SCHEMA</div><h2>Tables and columns</h2></div><label class="search-field schema-search"><span data-icon="search"></span><input id="column-search" type="search" placeholder="Search columns or types" aria-label="Search columns or types"></label></div>
+            <div class="schema-grid" id="schema-cards"><div class="loading-state"><span class="spinner"></span>Loading table structure</div></div><p class="empty-search hidden" id="schema-empty">No columns match that search.</p>
+          </section>
+        </section>
+        <footer class="app-footer"><span>STUDENT RECORDS</span><span>Local data · MySQL · qwen2.5:3b</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="connection-dialog" id="connection-dialog" aria-labelledby="connection-title"><form id="connection-form" method="dialog"><button id="connection-close" class="dialog-close" type="button" aria-label="Close connection dialog"><span data-icon="x"></span></button><div class="eyebrow">LOCAL DATABASE</div><h2 id="connection-title">Connect to MySQL</h2><p class="dialog-description">Connection details stay in this app’s memory and are cleared when it stops.</p><div class="connection-fields"><label>Host<input name="host" value="localhost" autocomplete="off" required></label><label>Port<input name="port" value="3306" inputmode="numeric" required></label><label>Username<input name="user" value="root" autocomplete="username" required></label><label>Database<input name="database" value="student_db" required></label><label class="field-wide">MySQL password<input name="password" type="password" autocomplete="current-password" required></label></div><div id="connection-error" class="inline-alert hidden" role="alert"></div><button id="connect-submit" class="button button-primary connect-button" type="submit"><span data-icon="plug-zap"></span><span>Connect database</span></button></form></dialog>
+
+  <dialog class="data-dialog" id="data-dialog" aria-labelledby="data-dialog-title"><div class="data-dialog-shell"><header class="data-dialog-header"><div><div class="eyebrow" id="data-dialog-kicker">STUDENT LIST</div><h2 id="data-dialog-title">Students</h2><p id="data-dialog-subtitle"></p></div><button id="data-dialog-close" class="icon-button" type="button" aria-label="Close table preview"><span data-icon="x"></span></button></header><div class="data-dialog-controls"><label class="search-field"><span data-icon="search"></span><input id="data-dialog-search" type="search" placeholder="Search this list" aria-label="Search table rows"></label><div class="dialog-row-count" id="data-dialog-count"></div><button id="data-dialog-export" class="button button-secondary" type="button"><span data-icon="download"></span>Export masked CSV</button></div><div class="dialog-table-area" id="data-dialog-table"><div class="loading-state"><span class="spinner"></span>Loading rows</div></div><footer class="pagination-bar"><span id="data-dialog-page-label"></span><div><button class="button button-secondary" id="data-dialog-prev" type="button"><span data-icon="chevron-left"></span>Previous</button><button class="button button-secondary" id="data-dialog-next" type="button">Next<span data-icon="chevron-right"></span></button></div></footer></div></dialog>
+</body>
+</html>
