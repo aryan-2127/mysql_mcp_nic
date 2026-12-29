@@ -85,6 +85,16 @@ def query_student_database(sql: str) -> dict:
         query,
         flags=re.IGNORECASE,
     )
+    # Keep sensitive values addressable by their real output column names so
+    # mask_rows can always redact them before they reach Ollama or the UI.
+    projection = re.split(r"\bfrom\b", query, maxsplit=1, flags=re.IGNORECASE)[0]
+    projection = re.sub(r"^\s*select\s+(?:distinct\s+)?", "", projection, flags=re.IGNORECASE)
+    if re.search(r"\b(?:mobile_number|mobile|phone_number|phone|pan_number|pan)\b", projection, re.IGNORECASE):
+        items = projection.split(",")
+        for item in items:
+            if re.search(r"\b(?:mobile_number|mobile|phone_number|phone|pan_number|pan)\b", item, re.IGNORECASE):
+                if not re.fullmatch(r"\s*(?:[A-Za-z_][A-Za-z0-9_]*\s*\.\s*)?`?(?:mobile_number|mobile|phone_number|phone|pan_number|pan)`?\s*", item, re.IGNORECASE):
+                    raise ValueError("Select sensitive fields directly by their column name so they can be masked.")
     found = re.findall(r"\b(?:from|join)\s+`?([a-zA-Z_][a-zA-Z0-9_]*)`?", query, re.IGNORECASE)
     source_tables = sorted({name.lower() for name in found})
     if not source_tables or not set(source_tables).issubset(TABLES):
@@ -197,7 +207,7 @@ def execute_student_change(sql: str, expected_hash: str) -> dict:
     try:
         with engine.begin() as connection:
             before = connection.execute(
-                text(f"SELECT * FROM `{table}` WHERE `roll_no` = :roll_no"), {"roll_no": roll_no}
+                text(f"SELECT * FROM `{table}` WHERE `roll_no` = :roll_no FOR UPDATE"), {"roll_no": roll_no}
             ).mappings().all()
             if row_snapshot_hash([dict(row) for row in before]) != expected_hash:
                 raise ValueError("This row changed after the preview. Run the preview again before confirming.")

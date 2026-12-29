@@ -15,6 +15,7 @@
     "arrow-up": '<path d="M12 19V5M5 12l7-7 7 7"/>',
     square: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
     "book-open-check": '<path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h4a3 3 0 0 1 3 3 3 3 0 0 1 3-3h4a2 2 0 0 1 2 2v7M3 18a2 2 0 0 0 2 2h4a3 3 0 0 1 3 1M3 18a3 3 0 0 1 3-3h3M15 16l2 2 4-4"/>',
+    "users-round": '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"/>',
     x: '<path d="m18 6-12 12M6 6l12 12"/>',
     "plug-zap": '<path d="m12 22 1-7h-4l3-7-1 6h4zM9 7V3M15 7V3M5 7h14v5a7 7 0 0 1-14 0z"/>',
     "chevron-left": '<path d="m15 18-6-6 6-6"/>',

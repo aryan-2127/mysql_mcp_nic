@@ -5,13 +5,18 @@ This local app serves a custom HTML, CSS, and JavaScript interface from
 a records chat, and a live table architecture view. The chat uses the local
 Ollama model `qwen2.5:3b` and the MCP server in `student_mcp_server.py`.
 
-The MCP server has five tools: `query_student_database` for read-only lookups,
-`preview_student_change` and `execute_student_change` for updates after user
-confirmation, and `student_dashboard_summary` plus
-`student_table_architecture` for the dashboard and schema view. The model can
-request lookups and change previews; the web app calls the execute tool only
-after the user confirms. Updates can set literal values on one existing row
-identified by `roll_no`.
+The MCP server exposes seven tools: `query_student_database` (read-only
+lookups), `preview_student_change`, `execute_student_change` (only after user
+confirmation), `student_dashboard_summary`, `student_table_architecture`,
+`browse_student_rows`, and `reveal_student_field`. The chat model can request
+lookups and change previews. The web app handles dashboard/table browsing and
+calls the execute tool only after confirmation. Sensitive fields are masked in
+query and browse results; the reveal tool returns a single requested field
+after a deliberate UI action.
+
+The local HTTP API serves `/api/status`, `/api/health`, `/api/dashboard`,
+`/api/students`, `/api/table-rows`, `/api/connect`, `/api/chat`, `/api/confirm`,
+`/api/cancel`, `/api/reveal`, and `/api/stop`.
 
 ## Setup
 
