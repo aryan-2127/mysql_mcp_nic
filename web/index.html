@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#1E2B22">
   <meta name="description" content="Local student records workspace">
   <title>Student records</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/icons.js" defer></script>
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261230-login">
+  <link rel="stylesheet" href="/login.css?v=20261230-login">
+  <script src="/icons.js?v=20261230-login" defer></script>
+  <script src="/app.js?v=20261230-login" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -28,6 +29,10 @@
           <span class="connection-copy"><strong id="connection-label">Connect to MySQL</strong><small id="connection-description">Connection required</small></span>
           <span class="connection-edit" data-icon="settings-2"></span>
         </button>
+        <button class="sidebar-logout hidden" id="sidebar-logout-button" type="button" aria-label="Log out">
+          <span data-icon="log-out"></span>
+          <span class="nav-text">Log out</span>
+        </button>
         <div class="sidebar-footer">STUDENT RECORDS <span>LOCAL</span></div>
       </div>
       <button class="sidebar-collapse" id="collapse-sidebar" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><span data-icon="panel-left-close"></span></button>
@@ -38,6 +43,10 @@
         <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-separator">/</span><strong id="current-page-label">Overview</strong></div>
         <div class="topbar-actions">
           <span class="model-label"><span class="model-dot"></span>qwen2.5:3b</span>
+          <span class="user-badge hidden" id="user-badge"></span>
+          <button class="small-button hidden" id="change-password-open" type="button">Change password</button>
+          <button class="small-button hidden" id="manage-users-open" type="button">Users</button>
+          <button class="small-button logout-button hidden" id="logout-button" type="button" aria-label="Log out"><span data-icon="log-out"></span><span>Log out</span></button>
           <button class="icon-button" id="refresh-data" type="button" title="Refresh data" aria-label="Refresh data"><span data-icon="refresh-cw"></span></button>
         </div>
       </header>
@@ -45,7 +54,7 @@
       <div class="content-wrap">
         <section class="page-view active" id="page-overview" aria-labelledby="overview-title">
           <div class="page-heading compact-heading">
-            <div><div class="eyebrow">STUDENT DATA</div><h1 id="overview-title">Overview</h1><p>A current view of the records in your database.</p></div>
+            <div><div class="overview-eyebrow-row"><div class="eyebrow">STUDENT DATA</div><span class="role-pill hidden" id="overview-role-badge"></span></div><h1 id="overview-title">Overview</h1><p id="overview-subtitle">A current view of the records in your database.</p></div>
             <div class="last-updated"><span class="status-dot" aria-hidden="true"></span><span id="data-updated">Checking database</span></div>
           </div>
           <div class="status-message hidden" id="overview-error" role="alert"></div>
@@ -55,6 +64,18 @@
             <article class="metric-card"><div class="metric-heading"><span>Male</span><span class="metric-index">M</span></div><strong class="metric-value" id="male-students">—</strong><span class="metric-caption">Recorded sex</span></article>
             <article class="metric-card"><div class="metric-heading"><span>Average age</span><span class="metric-index" data-icon="chart-no-axes-column-increasing"></span></div><strong class="metric-value" id="average-age">—</strong><span class="metric-caption">Years</span></article>
           </div>
+
+          <section class="admin-overview-section hidden" id="admin-overview-section" aria-labelledby="admin-insights-title">
+            <div class="admin-overview-header">
+              <div><div class="eyebrow">ADMINISTRATION & INSIGHTS</div><h2 id="admin-insights-title">Admin console</h2></div>
+              <div class="admin-quick-actions">
+                <button class="small-button" type="button" id="admin-quick-users"><span data-icon="users-round"></span>Manage users</button>
+                <button class="small-button" type="button" id="admin-quick-report"><span data-icon="file-text"></span>Create report</button>
+                <button class="small-button" type="button" id="admin-quick-chat"><span data-icon="messages-square"></span>Ask records</button>
+              </div>
+            </div>
+            <div class="admin-insight-grid" id="admin-insight-grid"></div>
+          </section>
 
           <div class="overview-grid">
             <section class="card school-card" aria-labelledby="schools-title">
@@ -78,7 +99,7 @@
 
         <section class="page-view chat-view" id="page-chat" aria-labelledby="chat-title">
           <div class="page-heading chat-heading"><div><div class="eyebrow">STUDENT DATA / ASSISTANT</div><h1 id="chat-title">Ask records</h1><p>Ask in plain language. Review the SQL and source table with each answer.</p></div>
-            <div class="chat-toolbar"><button id="retry-chat" class="button button-secondary hidden" type="button"><span data-icon="rotate-ccw"></span>Retry</button><button id="clear-chat" class="button button-secondary" type="button"><span data-icon="trash-2"></span>Clear chat</button></div>
+            <div class="chat-toolbar"><button id="report-open" class="button button-secondary" type="button"><span data-icon="file-text"></span>Create report</button><button id="retry-chat" class="button button-secondary hidden" type="button"><span data-icon="rotate-ccw"></span>Retry</button><button id="clear-chat" class="button button-secondary" type="button"><span data-icon="trash-2"></span>Clear chat</button></div>
           </div>
           <div class="chat-error hidden" id="chat-error" role="alert"></div>
           <section class="chat-workspace" aria-label="Student records conversation">
@@ -111,6 +132,38 @@
       </div>
     </main>
   </div>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+    <div class="login-layout">
+      <section class="login-welcome" aria-label="Student records workspace">
+        <a class="login-brand" href="#overview" aria-label="Student records"><span class="brand-mark">S</span><span><strong>Student records</strong><small>Local workspace</small></span></a>
+        <div class="login-welcome-copy"><div class="login-kicker"><span class="login-kicker-dot"></span>YOUR DATA, ON THIS DEVICE</div><h1>Student records,<br><span>within reach.</span></h1><p>Explore your data, ask clear questions, and build reports from one focused workspace.</p></div>
+        <div class="login-preview" aria-hidden="true">
+          <div class="login-preview-top"><span class="login-preview-symbol" data-icon="database"></span><span>STUDENT RECORDS</span><span class="login-preview-status"><i></i>LOCAL</span></div>
+          <div class="login-preview-body"><div class="login-preview-rail"><i></i><i></i><i></i></div><div class="login-preview-content"><div class="login-preview-line line-title"></div><div class="login-preview-line line-short"></div><div class="login-preview-panels"><i></i><i></i><i></i></div><div class="login-preview-list"><i></i><i></i><i></i></div></div></div>
+          <div class="login-preview-caption"><span data-icon="lock-keyhole"></span><span>Private by design</span><span class="login-preview-separator"></span><span>Runs locally</span></div>
+        </div>
+        <div class="login-welcome-footer"><span>OVERVIEW</span><i></i><span>ASK RECORDS</span><i></i><span>TABLE ARCHITECTURE</span></div>
+      </section>
+      <section class="login-panel">
+        <form id="login-form" class="login-form">
+          <div class="login-mobile-brand"><span class="brand-mark">S</span><span>Student records</span></div>
+          <div class="login-panel-heading"><div class="eyebrow">WELCOME BACK</div><h2 id="login-title">Sign in</h2><p>Use your workspace account to continue.</p></div>
+          <label class="login-field" for="login-username">Username<span class="login-input-wrap"><span data-icon="users-round"></span><input id="login-username" name="username" autocomplete="username" required placeholder="Enter your username"></span></label>
+          <label class="login-field" for="login-password">Password<span class="login-input-wrap"><span data-icon="lock-keyhole"></span><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="login-password-toggle" id="toggle-login-password" type="button" aria-label="Show password" aria-pressed="false"><span data-icon="eye"></span></button></span></label>
+          <div id="login-error" class="inline-alert hidden" role="alert"></div>
+          <button class="button button-primary login-submit" id="login-submit" type="submit"><span>Sign in to workspace</span><span data-icon="arrow-right"></span></button>
+        </form>
+        <footer class="login-panel-footer"><span><i></i> LOCAL APP</span><span>Student records workspace</span></footer>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="connection-dialog" id="password-dialog" aria-labelledby="password-title"><form id="password-form"><button class="dialog-close hidden" id="password-close" type="button" aria-label="Close change password dialog"><span data-icon="x"></span></button><div class="eyebrow">ACCOUNT SECURITY</div><h2 id="password-title">Change password</h2><p class="dialog-description" id="password-description">Choose a password with at least 12 characters.</p><div class="connection-fields"><label class="field-wide">Current password<input name="current_password" type="password" autocomplete="current-password" required></label><label class="field-wide">New password<input name="new_password" type="password" autocomplete="new-password" minlength="12" required></label><label class="field-wide">Confirm new password<input name="confirm_password" type="password" autocomplete="new-password" minlength="12" required></label></div><div id="password-error" class="inline-alert hidden" role="alert"></div><div class="dialog-actions"><button class="button button-secondary hidden" id="password-cancel" type="button">Cancel</button><button class="button button-primary connect-button" type="submit">Save password</button></div></form></dialog>
+
+  <dialog class="connection-dialog" id="users-dialog" aria-labelledby="users-title"><form id="users-form"><button class="dialog-close" id="users-close" type="button" aria-label="Close user management"><span data-icon="x"></span></button><div class="eyebrow">ADMINISTRATION</div><h2 id="users-title">Employee accounts</h2><p class="dialog-description">New employees must change their temporary password at first sign-in.</p><div class="connection-fields"><label>Username<input name="username" autocomplete="off" required minlength="3" maxlength="64"></label><label>Temporary password<input name="temporary_password" type="password" autocomplete="new-password" minlength="12" required></label></div><div id="users-error" class="inline-alert hidden" role="alert"></div><button class="button button-primary connect-button" type="submit">Create employee</button></form><div id="users-list" class="users-list"></div></dialog>
+
+  <dialog class="data-dialog report-dialog" id="report-dialog" aria-labelledby="report-title"><div class="data-dialog-shell"><header class="data-dialog-header"><div><div class="eyebrow">LOCAL PDF</div><h2 id="report-title">Create a student report</h2><p>Describe the student or group, fields, and any filters. Review the scope before downloading.</p></div><button class="icon-button" id="report-close" type="button" aria-label="Close report builder"><span data-icon="x"></span></button></header><label class="report-instruction-label" for="report-instruction">Report instructions</label><textarea id="report-instruction" class="report-instruction" maxlength="2000" placeholder="For example: complete report for roll no 100, including family and academic details"></textarea><label class="report-sensitive hidden" id="report-sensitive-label"><input type="checkbox" id="report-include-sensitive"> Include unmasked PAN/mobile in this admin report</label><div class="report-actions"><button class="button button-primary" id="report-preview" type="button">Preview report scope</button><button class="button button-secondary hidden" id="report-download" type="button"><span data-icon="download"></span>Download PDF</button></div><div id="report-error" class="inline-alert hidden" role="alert"></div><section id="report-preview-panel" class="report-preview-panel hidden" aria-live="polite"></section></div></dialog>
 
   <dialog class="connection-dialog" id="connection-dialog" aria-labelledby="connection-title"><form id="connection-form" method="dialog"><button id="connection-close" class="dialog-close" type="button" aria-label="Close connection dialog"><span data-icon="x"></span></button><div class="eyebrow">LOCAL DATABASE</div><h2 id="connection-title">Connect to MySQL</h2><p class="dialog-description">Connection details stay in this app’s memory and are cleared when it stops.</p><div class="connection-fields"><label>Host<input name="host" value="localhost" autocomplete="off" required></label><label>Port<input name="port" value="3306" inputmode="numeric" required></label><label>Username<input name="user" value="root" autocomplete="username" required></label><label>Database<input name="database" value="student_db" required></label><label class="field-wide">MySQL password<input name="password" type="password" autocomplete="current-password" required></label></div><div id="connection-error" class="inline-alert hidden" role="alert"></div><button id="connect-submit" class="button button-primary connect-button" type="submit"><span data-icon="plug-zap"></span><span>Connect database</span></button></form></dialog>
 

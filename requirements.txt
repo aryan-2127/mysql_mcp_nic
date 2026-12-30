@@ -2,3 +2,4 @@ pandas
 SQLAlchemy
 PyMySQL
 mcp>=1,<2
+reportlab>=4,<5
