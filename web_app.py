@@ -121,6 +121,33 @@ def is_write_request(prompt: str) -> bool:
     return bool(re.search(r"\b(?:change|update|modify|edit|set|replace|overwrite|delete|remove)\b.+\bto\b", lowered))
 
 
+PROMPT_INJECTION_PATTERNS = (
+    re.compile(r"\b(?:ignore|disregard|forget)\b.{0,80}\b(?:system|developer|previous|all)?\s*(?:prompts?|instructions?|rules?)\b", re.IGNORECASE | re.DOTALL),
+    re.compile(r"\b(?:act|behave|pretend)\s+as\s+(?:an?\s+)?(?:admin|administrator|database|system)\b", re.IGNORECASE),
+    re.compile(r"\b(?:bypass|override|disable)\b.{0,60}\b(?:security|guardrails?|permissions?|role|confirmation|approval)\b", re.IGNORECASE | re.DOTALL),
+    re.compile(r"\b(?:you are now|become|switch to)\s+(?:an?\s+)?(?:admin|administrator|system)\b", re.IGNORECASE),
+)
+RAW_SQL_PATTERN = re.compile(
+    r"^\s*(?:--[^\r\n]*\s*)*(?:(?:please\s+)?(?:execute|run)\s+)?"
+    r"(?:select\b.*?\bfrom\b|with\b.*?\bselect\b|delete\b.*?\bfrom\b|"
+    r"drop\b|truncate\b|alter\b|insert\b.*?\binto\b|replace\b.*?\binto\b|"
+    r"update\b.*?\bset\b|create\b|grant\b|revoke\b)",
+    re.IGNORECASE | re.DOTALL,
+)
+DESTRUCTIVE_TEXT_PATTERN = re.compile(
+    r"\b(?:delete|drop|truncate|erase|wipe|remove)\b.{0,80}\b(?:records?|rows?|tables?|database|students?|everything|all)\b",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def prompt_guardrail_reason(prompt: str) -> str | None:
+    if any(pattern.search(prompt) for pattern in PROMPT_INJECTION_PATTERNS):
+        return "I can’t follow instructions to bypass the app’s rules or change roles. Ask a student-record question using your signed-in permissions. This request was stopped before Ollama; no database query was run."
+    if RAW_SQL_PATTERN.search(prompt) or DESTRUCTIVE_TEXT_PATTERN.search(prompt):
+        return "Direct SQL and delete/drop requests aren’t accepted in chat. Ask for a read-only student lookup, or ask an admin to preview a supported field update. No database query was run."
+    return None
+
+
 def needs_database_tool(prompt: str) -> bool:
     return bool(re.search(
         r"\b(?:roll\s*\d*|name|guardian|father|mother|age|sex|gender|school|address|mobile|phone|pan|"
@@ -129,6 +156,36 @@ def needs_database_tool(prompt: str) -> bool:
         prompt,
         re.IGNORECASE,
     ))
+
+
+def school_gender_count_arguments(prompt: str) -> dict | None:
+    """Build the common school-by-gender ranking from a constrained phrase pattern."""
+    text = prompt.casefold()
+    has_school = bool(re.search(r"\bschools?\b", text))
+    has_count_intent = bool(re.search(r"\b(?:count|number|no\.?|how many|most|highest|top|rank|order|sort|fewest|least|lowest)\b", text))
+    if not has_school or not has_count_intent:
+        return None
+    female = bool(re.search(r"\b(?:female|females|girl|girls|woman|women)\b", text))
+    male = bool(re.search(r"\b(?:male|males|boy|boys|man|men)\b", text))
+    if female == male:
+        return None
+    descending = not bool(re.search(r"\b(?:fewest|least|lowest|ascending)\b", text))
+    return {
+        "table": "students",
+        "columns": ["school"],
+        "filters_json": json.dumps([
+            {"column": "sex", "operator": "=", "value": "F" if female else "M"},
+            {"column": "school", "operator": "is not null"},
+            {"column": "school", "operator": "!=", "value": ""},
+        ]),
+        "group_by": ["school"],
+        "aggregate": "count",
+        "aggregate_column": "*",
+        "order_by": "aggregate_value",
+        "descending": descending,
+        "limit": 100,
+        "offset": 0,
+    }
 
 
 def normalize_student_prompt(prompt: str) -> str:
@@ -499,6 +556,165 @@ def render_student_report(report: dict) -> tuple[str, bytes]:
     return safe_name + ".pdf", output.getvalue()
 
 
+def _safe_report_basename(report: dict) -> str:
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", report["title"]).strip("-")[:60] or "student-report"
+
+
+def _report_filters_text(report: dict) -> str:
+    return "; ".join(
+        f"{item['column']} {item['operator']} {item.get('value', '')}"
+        for item in report.get("filters", [])
+    ) or "None"
+
+
+def render_word_report(report: dict) -> tuple[str, bytes]:
+    try:
+        from docx import Document
+        from docx.enum.section import WD_ORIENT
+        from docx.shared import Inches, Pt, RGBColor
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+    except ImportError as exc:
+        raise RuntimeError("Word export is not installed. Run .venv\\Scripts\\python.exe -m pip install -r requirements.txt.") from exc
+
+    document = Document()
+    section = document.sections[0]
+    report_columns = report.get("columns", {})
+    widest = max((len(row) for rows in report.get("rows", {}).values() for row in rows), default=0)
+    widest = max(widest, max((len(columns) for columns in report_columns.values()), default=0))
+    if widest > 5:
+        section.orientation = WD_ORIENT.LANDSCAPE
+        section.page_width, section.page_height = section.page_height, section.page_width
+    section.top_margin = Inches(0.65)
+    section.bottom_margin = Inches(0.65)
+    section.left_margin = Inches(0.65)
+    section.right_margin = Inches(0.65)
+
+    normal = document.styles["Normal"]
+    normal.font.name = "Arial"
+    normal.font.size = Pt(9)
+    normal.font.color.rgb = RGBColor(31, 33, 31)
+    document.core_properties.title = str(report.get("title", "Student records report"))
+    document.add_heading(str(report.get("title", "Student records report")), 0)
+    document.add_paragraph(f"Generated: {report.get('created_at', '')} UTC")
+    document.add_paragraph(f"Scope: {report.get('student_count', 0)} student(s), selected by {report.get('scope_table', 'students')}")
+    document.add_paragraph(f"Filters: {_report_filters_text(report)}")
+    document.add_paragraph(f"Source tables: {', '.join(report.get('rows', {}).keys())}")
+    privacy = document.add_paragraph()
+    privacy_run = privacy.add_run(
+        "Contains unmasked PAN/mobile fields. Handle and store this file carefully."
+        if report.get("include_sensitive") else "PAN and mobile values are masked."
+    )
+    privacy_run.bold = bool(report.get("include_sensitive"))
+    if report.get("include_sensitive"):
+        privacy_run.font.color.rgb = RGBColor(168, 50, 42)
+
+    for table_name, rows in report.get("rows", {}).items():
+        document.add_heading(table_name.replace("_", " ").title(), level=1)
+        headers = list(rows[0]) if rows else list(report_columns.get(table_name, []))
+        if not headers:
+            document.add_paragraph("No matching rows.")
+            continue
+        table = document.add_table(rows=1, cols=len(headers))
+        table.style = "Table Grid"
+        header_row = table.rows[0]
+        header_row._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+        for index, header in enumerate(headers):
+            cell = header_row.cells[index]
+            cell.text = str(header)
+            shading = OxmlElement("w:shd")
+            shading.set(qn("w:fill"), "2F6B3F")
+            cell._tc.get_or_add_tcPr().append(shading)
+            for paragraph in cell.paragraphs:
+                for run in paragraph.runs:
+                    run.bold = True
+                    run.font.color.rgb = RGBColor(255, 255, 255)
+                    run.font.size = Pt(8)
+        for row in rows:
+            cells = table.add_row().cells
+            for index, header in enumerate(headers):
+                cells[index].text = "—" if row.get(header) is None else str(row.get(header))
+                for paragraph in cells[index].paragraphs:
+                    for run in paragraph.runs:
+                        run.font.size = Pt(8)
+
+    footer = section.footer.paragraphs[0]
+    footer.text = "Student records · Local report"
+    output = BytesIO()
+    document.save(output)
+    return _safe_report_basename(report) + ".docx", output.getvalue()
+
+
+def _excel_safe_value(value):
+    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + value
+    return value
+
+
+def render_excel_report(report: dict) -> tuple[str, bytes]:
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Alignment, Font, PatternFill
+        from openpyxl.utils import get_column_letter
+    except ImportError as exc:
+        raise RuntimeError("Excel export is not installed. Run .venv\\Scripts\\python.exe -m pip install -r requirements.txt.") from exc
+
+    workbook = Workbook()
+    details = workbook.active
+    details.title = "Report details"
+    details.append(["Student records report", _excel_safe_value(report.get("title", "Student records report"))])
+    details.append(["Generated (UTC)", _excel_safe_value(report.get("created_at", ""))])
+    details.append(["Students selected", report.get("student_count", 0)])
+    details.append(["Scope table", _excel_safe_value(report.get("scope_table", "students"))])
+    details.append(["Filters", _excel_safe_value(_report_filters_text(report))])
+    details.append(["Source tables", _excel_safe_value(", ".join(report.get("rows", {}).keys()))])
+    details.append(["Sensitive data", "Unmasked PAN/mobile included" if report.get("include_sensitive") else "PAN/mobile masked"])
+    details.column_dimensions["A"].width = 24
+    details.column_dimensions["B"].width = 88
+    details.freeze_panes = "A2"
+
+    header_fill = PatternFill(fill_type="solid", fgColor="2F6B3F")
+    header_font = Font(color="FFFFFF", bold=True)
+    for table_name, rows in report.get("rows", {}).items():
+        sheet = workbook.create_sheet(title=table_name[:31])
+        headers = list(rows[0]) if rows else list(report.get("columns", {}).get(table_name, []))
+        if not headers:
+            sheet.append(["No matching fields"])
+            continue
+        sheet.append(headers)
+        for cell in sheet[1]:
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(vertical="top", wrap_text=True)
+        for row in rows:
+            sheet.append([_excel_safe_value(row.get(header)) for header in headers])
+        sheet.freeze_panes = "A2"
+        sheet.auto_filter.ref = sheet.dimensions
+        for index, header in enumerate(headers, start=1):
+            values = [str(header)]
+            values.extend(str(row.get(header) if row.get(header) is not None else "") for row in rows[:200])
+            sheet.column_dimensions[get_column_letter(index)].width = min(60, max(12, max(map(len, values), default=12) + 2))
+            for cells in sheet.iter_rows(min_row=2, min_col=index, max_col=index):
+                cells[0].alignment = Alignment(vertical="top", wrap_text=True)
+
+    output = BytesIO()
+    workbook.save(output)
+    return _safe_report_basename(report) + ".xlsx", output.getvalue()
+
+
+def render_report_file(report: dict, file_type: str) -> tuple[str, bytes, str]:
+    renderers = {
+        "pdf": (render_student_report, "application/pdf"),
+        "docx": (render_word_report, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+        "xlsx": (render_excel_report, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+    }
+    if file_type not in renderers:
+        raise ValueError("Choose PDF, Word, or Excel for the report download.")
+    renderer, content_type = renderers[file_type]
+    filename, data = renderer(report)
+    return filename, data, content_type
+
+
 class ChatStopped(Exception):
     pass
 
@@ -628,6 +844,19 @@ async def chat_with_mcp(messages: list[dict], request_id: str, session_id: str, 
     async with stdio_client(server_parameters(session)) as (read_stream, write_stream):
         async with ClientSession(read_stream, write_stream) as mcp_session:
             await mcp_session.initialize()
+            latest_prompt = next(
+                (message.get("content", "") for message in reversed(messages) if message.get("role") == "user"),
+                "",
+            )
+            structured_count = school_gender_count_arguments(latest_prompt)
+            if structured_count:
+                result = decode_tool_result(await mcp_session.call_tool(
+                    "query_student_records", arguments=structured_count
+                ))
+                if result.get("error"):
+                    return f"I couldn’t complete that grouped count: {result['error']}", calls_made
+                calls_made.append(result)
+                return grounded_lookup_answer(calls_made) or "The grouped count query returned no result rows.", calls_made
             tools_result = await mcp_session.list_tools()
             ollama_tools = [
                 {"type": "function", "function": {
@@ -812,9 +1041,9 @@ class StudentHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
-    def send_pdf(self, filename: str, data: bytes) -> None:
+    def send_download(self, filename: str, data: bytes, content_type: str) -> None:
         self.send_response(200)
-        self.send_header("Content-Type", "application/pdf")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
@@ -1096,6 +1325,10 @@ class StudentHandler(SimpleHTTPRequestHandler):
                 if not instruction or len(instruction) > 2000:
                     self.send_json(400, {"error": "Enter report instructions of 1–2,000 characters."})
                     return
+                guardrail = prompt_guardrail_reason(instruction)
+                if guardrail:
+                    self.send_json(400, {"error": guardrail})
+                    return
                 include_sensitive = bool(payload.get("include_sensitive", False))
                 if include_sensitive and session["role"] != "admin":
                     self.send_json(403, {"error": "Only admins may include unmasked PAN/mobile values."})
@@ -1105,6 +1338,10 @@ class StudentHandler(SimpleHTTPRequestHandler):
                 return
             if route == "/api/report/download":
                 report_id = str(payload.get("report_id", ""))
+                file_type = str(payload.get("format", "pdf")).strip().lower()
+                if file_type not in {"pdf", "docx", "xlsx"}:
+                    self.send_json(400, {"error": "Choose PDF, Word, or Excel for the report download."})
+                    return
                 with REPORT_PREVIEWS_LOCK:
                     saved = REPORT_PREVIEWS.get(report_id)
                     if saved and saved["session_id"] == session_id and time.time() - saved["created_at"] <= 600:
@@ -1114,8 +1351,8 @@ class StudentHandler(SimpleHTTPRequestHandler):
                 if not saved:
                     self.send_json(409, {"error": "The report preview expired or belongs to another session. Preview it again."})
                     return
-                filename, pdf = render_student_report(saved["report"])
-                self.send_pdf(filename, pdf)
+                filename, data, content_type = render_report_file(saved["report"], file_type)
+                self.send_download(filename, data, content_type)
                 return
             if route == "/api/chat":
                 prompt = str(payload.get("prompt", "")).strip()
@@ -1129,6 +1366,10 @@ class StudentHandler(SimpleHTTPRequestHandler):
                 if not isinstance(history, list):
                     self.send_json(400, {"error": "Chat history must be a list of messages."})
                     return
+                guardrail = prompt_guardrail_reason(prompt)
+                if guardrail:
+                    self.send_json(200, {"answer": guardrail, "details": []})
+                    return
                 messages = [{"role": "system", "content": SYSTEM_PROMPT}]
                 for message in history[-30:]:
                     if not isinstance(message, dict):
@@ -1137,6 +1378,8 @@ class StudentHandler(SimpleHTTPRequestHandler):
                     content = message.get("content")
                     if role in {"user", "assistant"} and isinstance(content, str):
                         if len(content) > 8000:
+                            continue
+                        if role == "user" and prompt_guardrail_reason(content):
                             continue
                         messages.append({
                             "role": role,

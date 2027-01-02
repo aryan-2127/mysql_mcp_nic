@@ -539,7 +539,7 @@
     filtersSection.append(filtersLabel, filterList);
 
     const tablesSection = document.createElement("div"); tablesSection.className = "rp-section";
-    const tablesLabel = document.createElement("div"); tablesLabel.className = "rp-section-label"; tablesLabel.textContent = "Tables & fields in this PDF";
+    const tablesLabel = document.createElement("div"); tablesLabel.className = "rp-section-label"; tablesLabel.textContent = "Tables & fields in this report";
     const tableGrid = document.createElement("div"); tableGrid.className = "rp-table-grid";
     tables.forEach(([table, detail]) => {
       const card = document.createElement("div"); card.className = "rp-table-card";
@@ -565,30 +565,31 @@
     const privacy = document.createElement("div");
     privacy.className = "rp-privacy-note" + (preview.include_sensitive ? " is-sensitive" : "");
     privacy.textContent = preview.include_sensitive
-      ? "Warning: This PDF will include unmasked PAN and mobile number values. Store the downloaded file securely."
-      : "PAN and mobile values remain masked in this PDF; employee accounts do not receive sensitive fields.";
+      ? "Warning: This report will include unmasked PAN and mobile number values. Store the downloaded file securely."
+      : "PAN and mobile values remain masked in this report; employee accounts do not receive sensitive fields.";
 
     root.append(header, stats, filtersSection, tablesSection, privacy);
-    $("#report-download").classList.remove("hidden");
+    $("#report-format-wrap").classList.remove("hidden"); $("#report-download").classList.remove("hidden");
   }
   async function previewReport() {
     const instruction = $("#report-instruction").value.trim(); if (!instruction) { setAlert("#report-error", "Describe the report you want."); return; }
     const includeSensitive = $("#report-include-sensitive").checked;
-    if (includeSensitive && !window.confirm("This PDF will include unmasked PAN/mobile values. Continue only if the file will be stored securely.")) return;
-    const button = $("#report-preview"); button.disabled = true; button.textContent = "Preparing preview…"; $("#report-error").classList.add("hidden"); $("#report-download").classList.add("hidden"); $("#report-preview-panel").classList.add("hidden"); state.reportId = null;
+    if (includeSensitive && !window.confirm("The downloaded report will include unmasked PAN/mobile values. Continue only if the file will be stored securely.")) return;
+    const button = $("#report-preview"); button.disabled = true; button.textContent = "Preparing preview…"; $("#report-error").classList.add("hidden"); $("#report-download").classList.add("hidden"); $("#report-format-wrap").classList.add("hidden"); $("#report-preview-panel").classList.add("hidden"); state.reportId = null;
     try { renderReportPreview(await api("/api/report/preview", { method: "POST", body: JSON.stringify({ instruction, include_sensitive: includeSensitive }) })); }
     catch (error) { setAlert("#report-error", error.message); }
     finally { button.disabled = false; button.textContent = "Preview report scope"; }
   }
   async function downloadReport() {
     if (!state.reportId) return;
-    const button = $("#report-download"); button.disabled = true; button.textContent = "Creating PDF…";
+    const fileType = $("#report-format").value, formatNames = { pdf: "PDF", docx: "Word", xlsx: "Excel" };
+    const button = $("#report-download"); button.disabled = true; button.querySelector("span:last-child").textContent = `Creating ${formatNames[fileType]}…`;
     try {
-      const response = await fetch("/api/report/download", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ report_id: state.reportId }) });
+      const response = await fetch("/api/report/download", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ report_id: state.reportId, format: fileType }) });
       if (!response.ok) { const error = await response.json().catch(() => ({})); throw new Error(error.error || `Request failed (${response.status}).`); }
-      const blob = await response.blob(), url = URL.createObjectURL(blob), link = document.createElement("a"), disposition = response.headers.get("Content-Disposition") || "", match = disposition.match(/filename="([^"]+)"/); link.href = url; link.download = match?.[1] || "student-report.pdf"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); state.reportId = null; $("#report-download").classList.add("hidden");
+      const blob = await response.blob(), url = URL.createObjectURL(blob), link = document.createElement("a"), disposition = response.headers.get("Content-Disposition") || "", match = disposition.match(/filename="([^"]+)"/); link.href = url; link.download = match?.[1] || `student-report.${fileType}`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); state.reportId = null; $("#report-download").classList.add("hidden"); $("#report-format-wrap").classList.add("hidden");
     } catch (error) { setAlert("#report-error", error.message); }
-    finally { button.disabled = false; button.innerHTML = `${icon("download")}<span>Download PDF</span>`; }
+    finally { button.disabled = false; button.innerHTML = `${icon("download")}<span>Download report</span>`; }
   }
   async function checkConnection() {
     try { const info = await api("/api/status"), form = $("#connection-form"); setConnection(info.configured, info.host, info.database); $("input[name='host']", form).value = info.host || "localhost"; $("input[name='port']", form).value = info.port || "3306"; $("input[name='user']", form).value = info.user || "root"; $("input[name='database']", form).value = info.database || "student_db"; if (!info.configured) $("#connection-dialog").showModal(); else await loadWorkspace(); }
@@ -645,7 +646,8 @@
     $("#admin-quick-report").addEventListener("click", () => $("#report-dialog").showModal());
     $("#admin-quick-chat").addEventListener("click", () => selectPage("chat"));
     $("#report-open").addEventListener("click", () => $("#report-dialog").showModal()); $("#report-close").addEventListener("click", () => $("#report-dialog").close()); $("#report-preview").addEventListener("click", previewReport); $("#report-download").addEventListener("click", downloadReport);
-    $("#report-instruction").addEventListener("input", () => { state.reportId = null; $("#report-download").classList.add("hidden"); $("#report-preview-panel").classList.add("hidden"); });
+    const invalidateReportPreview = () => { state.reportId = null; $("#report-download").classList.add("hidden"); $("#report-format-wrap").classList.add("hidden"); $("#report-preview-panel").classList.add("hidden"); };
+    $("#report-instruction").addEventListener("input", invalidateReportPreview); $("#report-include-sensitive").addEventListener("change", invalidateReportPreview);
     $("#data-dialog-close").addEventListener("click", () => $("#data-dialog").close()); $("#data-dialog").addEventListener("close", () => { state.dialog = null; });
     $("#data-dialog-prev").addEventListener("click", () => { if (state.dialog?.page > 1) { state.dialog.page--; loadRows(); } }); $("#data-dialog-next").addEventListener("click", () => { if (state.dialog) { state.dialog.page++; loadRows(); } });
     $("#data-dialog-search").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { if (state.dialog) { state.dialog.search = $("#data-dialog-search").value.trim(); state.dialog.page = 1; loadRows(); } }, 180); });

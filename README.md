@@ -22,7 +22,7 @@ No student data leaves this computer, and no external CDNs or cloud APIs are use
 6. [Supported Query Types & Examples](#supported-query-types--examples)
 7. [Complete Function-to-Function Execution Flow](#complete-function-to-function-execution-flow)
 8. [Admin Update Workflow (Preview → Confirm)](#admin-update-workflow-preview--confirm)
-9. [PDF Report Builder](#pdf-report-builder)
+9. [Report Builder (PDF, Word, Excel)](#report-builder-pdf-word-excel)
 10. [Accounts, Roles & Permissions Matrix](#accounts-roles--permissions-matrix)
 11. [MCP Tools Reference](#mcp-tools-reference)
 12. [HTTP API Routes Reference](#http-api-routes-reference)
@@ -42,7 +42,7 @@ flowchart LR
   W <-->|Local REST /api/chat| O["Ollama (qwen2.5:3b)"]
   W <-->|MCP stdio per request| M["student_mcp_server.py"]
   M <-->|Parameterized SQLAlchemy| DB[("MySQL (student_db)")]
-  W -->|ReportLab| PDF["Local PDF Download"]
+  W -->|ReportLab / python-docx / openpyxl| FILES["Local PDF, Word, or Excel Download"]
 ```
 
 - **`web_app.py`** owns HTTP serving, sessions, CSRF/Host/Origin checks, login throttling, chat orchestration, report orchestration, and PDF generation.
@@ -55,13 +55,14 @@ flowchart LR
 
 | File | Purpose |
 | --- | --- |
-| `web_app.py` | Local HTTP server (`127.0.0.1:8080`), session manager, Ollama chat loop, tool-argument normalizer, write-intent guard, report planner, and ReportLab PDF renderer. |
+| `web_app.py` | Local HTTP server (`127.0.0.1:8080`), session manager, Ollama chat loop, tool-argument normalizer, write-intent guard, report planner, and local PDF/Word/Excel renderers. |
 | `student_mcp_server.py` | FastMCP server exposing 8 validated MySQL tools with automatic cross-table joins, operator alias normalization, masking, and snapshot hashing. |
 | `access_control.py` | Local user account store in `%LOCALAPPDATA%\StudentRecords\users.sqlite3` using salted PBKDF2-HMAC-SHA256 (310,000 iterations). |
 | `web/index.html` | Single-page workspace layout: Overview, Ask records, Table architecture, Login, Password change, Employee management, MySQL connection dialog, Report builder, and Row browser. |
 | `web/app.js` | Frontend state, API wrapper, charts, completeness health card, report preview cards, chat/preview/confirm UI, CSV export, and auth/logout handling. |
 | `web/styles.css` | Complete application theme, responsive layout, school enrolment bars, coverage health card, report preview cards, and logout button styles. |
 | `web/login.css` | Dedicated split-screen login screen styling. |
+| `web/report.css` | Responsive file-type selector styling for report downloads. |
 | `web/icons.js` | Inline SVG icon library (zero external icon CDNs). |
 | `run_student_records.bat` | One-click Windows launcher that checks `.venv`, starts Ollama if needed, verifies `qwen2.5:3b`, checks port `8080`, starts `web_app.py`, and opens the browser. |
 | `import_students.py` | Utility script to import the sample CSV files into MySQL. |
@@ -109,10 +110,10 @@ All three tables live in MySQL (default database `student_db`) and link logicall
 - **Table Architecture**
   - Relationship diagram showing how `roll_no` links all three tables.
   - Live MySQL column names, types, collations, row counts, and instant column search.
-- **PDF Report Builder**
+- **Report Builder (PDF, Word, Excel)**
   - Describe a report in plain English.
   - Structured **Report Preview** showing title, privacy badge, stat tiles (students selected, scope table, tables included), filter chips, per-table cards with row counts and field chips, and privacy banner.
-  - Local PDF download rendered with **ReportLab** (auto portrait/landscape based on column count).
+  - Select PDF, Word (`.docx`), or Excel (`.xlsx`) after reviewing the report scope. All formats are generated locally. PDF uses **ReportLab**, Word uses **python-docx**, and Excel uses **openpyxl**.
 - **Authentication, Password Dialog & Logout**
   - Clean split-screen sign-in screen with show/hide password toggle (default credentials are intentionally not shown in the UI).
   - Forced password change on first sign-in for bootstrap and newly created employee accounts (`×`, **Cancel**, and `Esc` stay blocked while `must_change` is active).
@@ -131,16 +132,18 @@ When a user sends a prompt in **Ask records**, it passes through these exact sta
    - If the signed-in user is an `employee` and asks to change/update/edit/delete/remove/set a record, the server **immediately responds**:
      > *"Only admins can update or modify student records. You are signed in as an employee with read-only access."*
    - No MCP tool or Ollama call is made.
-3. **Prompt normalization** (`normalize_student_prompt()` in `web_app.py`)
+3. **Prompt guardrails** (`prompt_guardrail_reason()` in `web_app.py`)
+   - Blocks prompt-injection attempts, raw SQL statements, and destructive delete/drop requests before Ollama is called. A blocked prompt runs no database query.
+4. **Prompt normalization** (`normalize_student_prompt()` in `web_app.py`)
    - Fixes common spelling mistakes in known schema words (e.g., `gnedr` → `gender`, `gendr` → `gender`, `rol` → `roll`) without altering identifiers or numbers.
-4. **LLM tool selection** (Ollama `qwen2.5:3b`)
+5. **LLM tool selection** (Ollama `qwen2.5:3b`)
    - **Employees** are offered only `query_student_records`.
    - **Admins** are offered `query_student_records` and `preview_student_change`.
    - Up to 5 tool-call turns per prompt; users can click **Stop** at any time via `POST /api/stop`.
-5. **Argument normalization** (`normalize_tool_arguments()` in `web_app.py` **and** coercions in `student_mcp_server.py`)
+6. **Argument normalization** (`normalize_tool_arguments()` in `web_app.py` **and** coercions in `student_mcp_server.py`)
    - Converts `filters_json` (list/dict) and `changes_json` (dict) into JSON strings.
    - Replaces `null` optional fields with safe defaults (`""`, `"*"`, `[]`, `100`, `0`, `False`).
-6. **Validation & cross-table join builder** (`query_student_records()` in `student_mcp_server.py`)
+7. **Validation & cross-table join builder** (`query_student_records()` in `student_mcp_server.py`)
    - Resolves every column in `columns`, `filters_json`, `group_by`, `aggregate_column`, and `order_by` against `TABLE_COLUMNS`.
    - Normalizes safe filter operator aliases:
      - `=`, `==`, `eq`, `equal`, `equals`, `is`, empty/`null` → `=`
@@ -156,18 +159,18 @@ When a user sends a prompt in **Ask records**, it passes through these exact sta
    - **Roll number padding** (`_roll_value()` in `student_mcp_server.py`): pads `13`, `"13"`, `"roll13"`, `"ROLL13"`, and `"roll 13"` → `ROLL013` while preserving 3+ digit IDs like `ROLL130` and `ROLL1000`.
    - Automatically adds `INNER JOIN` clauses on `roll_no` whenever more than one table is referenced.
    - Prevents `ONLY_FULL_GROUP_BY` errors by selecting only grouping columns plus the `aggregate_value` expression.
-7. **Execution & masking**
+8. **Execution & masking**
    - Opens a `SET TRANSACTION READ ONLY` transaction in MySQL.
    - Executes with SQLAlchemy bound parameters (never string-interpolated user values).
    - Masks `mobile_number` and `pan_number` according to role:
      - **Admin**: keeps last 4 characters (e.g., `••••••3210`) and shows a **Reveal** button in the UI.
      - **Employee**: fully redacted (`••••••••`) and blocked from selecting/filtering/grouping/aggregating sensitive columns.
-8. **Zero-Hallucination Grounding** (`needs_database_tool()` & `grounded_lookup_answer()` in `web_app.py`)
+9. **Zero-Hallucination Grounding** (`needs_database_tool()` & `grounded_lookup_answer()` in `web_app.py`)
    - If the model tries to answer a student-data question **without** calling a database tool, the server nudges it once to call the tool; if it still refuses, the server refuses to guess.
    - If a read query returns **0 rows**, the server deterministically returns: *"I couldn’t find any matching record in the database for that request (0 rows returned)."*
    - If a read query returns **1 row**, the server formats the answer **directly from the actual MySQL row dict** so the text never contradicts the database.
    - If a read query returns **2+ rows**, the server reports the exact row count and source table(s) and points to the results table below.
-9. **Response rendering** (`web/app.js`)
+10. **Response rendering** (`web/app.js`)
    - Displays the grounded assistant message, expandable SQL query with source table list, optional bar chart, sortable table, and masked CSV export.
 
 ---
@@ -181,6 +184,7 @@ When a user sends a prompt in **Ask records**, it passes through these exact sta
 | Cross-table select | `Who is guardian of roll 140` | Resolves `guardian` to `student_family` even if the model picked `students`, joins on `roll_no`, pads `140` → `ROLL140`. |
 | 3-table query | `Show name, guardian, and failures for roll 100` | Joins `students`, `student_family`, and `student_academics` on `roll_no`. |
 | Grouping & counting | `How many students are in each school?` | `GROUP BY school` with `COUNT(*) AS aggregate_value` + auto bar chart. |
+| Gender ranking by school | `Show school names in order of highest no of females` | Filters `students.sex = 'F'`, excludes blank school names, groups by school, and orders by the count descending. |
 | Cross-table aggregate | `Average failures by guardian` | Joins `student_family` and `student_academics`, `GROUP BY student_family.guardian`, `AVG(student_academics.failures) AS aggregate_value`. |
 | Cross-table sort | `List student names ordered by failures descending` | Adds `INNER JOIN student_academics`, `ORDER BY student_academics.failures DESC`. |
 | Sensitive lookup (Admin) | `Find mobile number for roll 1` | Returns masked value + **Reveal** button (audited per call). |
@@ -364,7 +368,7 @@ Export button click
   └─ web/app.js -> downloadCsv()                                # Generates formula-safe CSV Blob locally
 ```
 
-### 8. PDF Report Preview & Download
+### 8. Report Preview & Download
 
 ```text
 Preview:
@@ -386,8 +390,8 @@ Download:
     └─ fetch("POST /api/report/download", { report_id })
          └─ web_app.py -> StudentHandler.do_POST()
               ├─ pops one-time token from REPORT_PREVIEWS
-              ├─ render_student_report()                        # Builds portrait/landscape PDF via ReportLab
-              └─ send_pdf()                                     # Streams application/pdf attachment
+              ├─ render_report_file()                           # Builds the selected PDF, Word, or Excel file locally
+              └─ send_download()                                # Streams the matching file type and filename
 ```
 
 ### 9. User Management (Admin Only)
@@ -410,7 +414,7 @@ Download:
 
 ---
 
-## PDF Report Builder
+## Report Builder (PDF, Word, Excel)
 
 1. Open **Ask records → Create report**.
 2. Describe what you want (e.g., `complete report for roll no 100, including family and academic details` or `all students in Sainik School`).
@@ -421,7 +425,7 @@ Download:
    - Keywords like `complete report`, `all details`, or `everything` automatically include all three tables and all allowed columns.
    - Admins may optionally check **Include unmasked PAN/mobile in this admin report** (triggers a confirmation dialog).
 4. Review the structured preview card (header badge, stat tiles, filter chips, per-table field chips, privacy note).
-5. Click **Download PDF** to generate and download a formatted ReportLab PDF (one-time report token, expires in **10 minutes**).
+5. Select **PDF document**, **Word document**, or **Excel workbook**, then click **Download report**. The local renderer creates the chosen file (one-time report token, expires in **10 minutes**). Excel cells that begin with formula-triggering characters are neutralized before export.
 
 ---
 
@@ -442,9 +446,9 @@ Both accounts must set a new password (at least **12 characters**) on first sign
 | Browse Table architecture & rows (masked) | Yes | Yes |
 | Ask read-only questions (single & multi-table) | Yes | Yes |
 | Export masked CSV | Yes | Yes |
-| Generate masked PDF reports | Yes | Yes |
+| Generate masked PDF, Word, and Excel reports | Yes | Yes |
 | Access/reveal `mobile_number` and `pan_number` | Yes (masked + Reveal) | No |
-| Include unmasked PAN/mobile in PDF reports | Yes (explicit opt-in) | No |
+| Include unmasked PAN/mobile in downloaded reports | Yes (explicit opt-in) | No |
 | Preview & confirm database updates | Yes | No (blocked) |
 | Create / deactivate / reactivate employee accounts | Yes | No |
 
@@ -463,7 +467,7 @@ Both accounts must set a new password (at least **12 characters**) on first sign
 | `student_table_architecture` | No (app-only) | Admin & Employee | Live MySQL columns, types, collations, and row counts. |
 | `browse_student_rows` | No (app-only) | Admin & Employee | Paginated, searchable table rows (masked). |
 | `reveal_student_field` | No (app-only) | Admin | Reveals one requested sensitive field (`mobile_number` or `pan_number`). |
-| `fetch_sensitive_report_fields` | No (app-only) | Admin | Supplies unmasked sensitive fields for explicitly confirmed admin PDF reports. |
+| `fetch_sensitive_report_fields` | No (app-only) | Admin | Supplies unmasked sensitive fields for explicitly confirmed admin report downloads. |
 
 ---
 
@@ -488,8 +492,8 @@ Both accounts must set a new password (at least **12 characters**) on first sign
 | Chat | `POST /api/confirm` | Admin | Applies a previewed update after snapshot check. |
 | Chat | `POST /api/cancel` | Session | Discards a pending update preview. |
 | Chat | `POST /api/reveal` | Admin | Reveals one sensitive field value. |
-| Reports | `POST /api/report/preview` | Session | Plans and previews a PDF report scope. |
-| Reports | `POST /api/report/download` | Session | Streams the generated PDF and consumes the one-time report token. |
+| Reports | `POST /api/report/preview` | Session | Plans and previews a report scope before choosing a download format. |
+| Reports | `POST /api/report/download` | Session | Generates PDF, Word, or Excel in the requested format and consumes the one-time report token. |
 
 ---
 
@@ -539,7 +543,7 @@ Double-click [`run_student_records.bat`](run_student_records.bat). It checks `.v
 - Hides default bootstrap credentials from the login UI.
 - Enforces server-side role gating on dashboards (`admin_insights` / `admin_accounts` / missing PAN & mobile counts omitted for employees), queries, reports, reveals, and updates.
 - Prevents LLM hallucination via `needs_database_tool()` nudging/refusal and deterministic `grounded_lookup_answer()` formatting straight from MySQL rows.
-- Treats all user prompts, chat history, tool outputs, and database values as untrusted data.
+- Treats all user prompts, chat history, tool outputs, and database values as untrusted data; blocks raw SQL, destructive commands, and prompt-injection attempts before model processing.
 
 ---
 
